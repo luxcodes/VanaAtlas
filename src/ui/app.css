@@ -1,0 +1,276 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    15px/1.45 "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #edf1f5;
+  background: #0d141d;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 65% 0, #1c3042, transparent 65%);
+  min-height: 100vh;
+}
+header,
+.heading,
+.line,
+nav,
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  background: #101923;
+  border-bottom: 1px solid #304252;
+  padding: 15px 5%;
+}
+header strong,
+h1,
+h2 {
+  font:
+    normal 30px Georgia,
+    serif;
+  margin: 0;
+}
+header small,
+.item > small,
+nav {
+  margin-left: auto;
+}
+svg {
+  width: 34px;
+  display: block;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  color: #ebc78b;
+}
+header span,
+h4 {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #a7bbce;
+}
+header span {
+  border-left: 1px solid #445868;
+  padding-left: 18px;
+  margin-left: 8px;
+}
+main {
+  width: 90%;
+  max-width: 1240px;
+  margin: auto;
+  padding: 22px 0;
+}
+.notice,
+[role="alert"] {
+  font-size: 14px;
+  color: #f0c98b;
+  margin-bottom: 15px;
+}
+[role="alert"] {
+  color: #ff958c;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: 42px;
+}
+.heading {
+  margin-bottom: 22px;
+}
+nav {
+  gap: 0;
+  padding: 3px;
+  background: #0c141e;
+  border-radius: 9px;
+}
+nav button {
+  border: none;
+  background: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  font-size: 14px;
+  min-width: 0;
+  border: 1px solid #354859;
+  color: inherit;
+  background: #1c2a39;
+  padding: 9px 13px;
+  border-radius: 7px;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:hover:enabled,
+select:hover {
+  background: #2b4053;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button[aria-pressed="true"] {
+  background: #304358;
+  color: #f4ce93;
+}
+section {
+  display: grid;
+  grid-template-columns: minmax(320px, 42%) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+aside {
+  background: #162230;
+  border: 1px solid #344658;
+  border-radius: 14px;
+  padding: 26px 30px;
+}
+.line {
+  margin-bottom: 12px;
+}
+input,
+select {
+  background: #111c29;
+}
+.line input,
+.line select,
+.primary {
+  flex: 1;
+}
+.line > small {
+  overflow-wrap: anywhere;
+  max-width: 55%;
+}
+h4 {
+  margin: 22px 0 12px;
+}
+.item {
+  width: 100%;
+  text-align: left;
+  background: #15212e;
+  border-color: #263747;
+  margin: 7px 0;
+  padding: 12px 16px;
+}
+.item[aria-pressed="true"] {
+  background: #223345;
+  border-color: #cfab70;
+  box-shadow: inset 3px 0 #e8c384;
+}
+b {
+  font-weight: 600;
+  font-size: 16px;
+}
+small,
+dt,
+p {
+  color: #aebfd1;
+}
+small {
+  display: block;
+  font-size: 13px;
+}
+i {
+  display: grid;
+  place-items: center;
+  background: #23384a;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.item:nth-of-type(3n + 2) svg {
+  color: #8fd5cb;
+}
+.item:nth-of-type(3n) svg {
+  color: #b4b6f8;
+}
+aside i {
+  width: 64px;
+  height: 64px;
+  background: #293b4d;
+}
+aside svg {
+  width: 45px;
+}
+aside span {
+  background: #223849;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: #9dd5e3;
+  border-radius: 5px;
+  margin-right: 6px;
+}
+a {
+  color: #9dd5e3;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  font-size: 14px;
+  padding: 19px 0;
+  border-block: 1px solid #334354;
+  margin: 24px 0;
+}
+dd {
+  text-align: right;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.primary {
+  background: #edc888;
+  color: #191d23;
+  font-weight: 650;
+  border: none;
+}
+.primary:hover:enabled {
+  background: #f6dbaa;
+}
+@media (max-width: 900px) {
+  header span {
+    display: none;
+  }
+  main {
+    width: 95%;
+  }
+  aside {
+    padding: 18px;
+  }
+  .line {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 740px) {
+  section {
+    display: block;
+  }
+  .heading,
+  header {
+    flex-wrap: wrap;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+  }
+  nav button {
+    flex: 1;
+  }
+  aside {
+    margin-top: 15px;
+  }
+  header small {
+    display: none;
+  }
+  header button {
+    margin-left: auto;
+  }
+}
