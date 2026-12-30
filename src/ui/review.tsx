@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { inventory, backlog } from "../review/index.ts";
+import { inventory, backlog, reviewCategories } from "../review/index.ts";
 export function Review() {
   const [q, setQuery] = useState(""),
     [selected, select] = useState(""),
     [filter, setFilter] = useState("");
   const matches = (g: (typeof inventory)[number], status: string) =>
-    status === "Needs review" ? g.leads.length > 0 : g.status === status;
+    status === "Needs review"
+      ? g.leads.some((c) => c.category !== "Documentation")
+      : g.status === status || g.leads.some((c) => c.category === status);
   const results = inventory.filter(
     (g) =>
       (!filter ||
@@ -48,6 +50,8 @@ export function Review() {
               {[
                 "Needs review",
                 "Layout tested",
+                ...reviewCategories,
+                "Docs only",
                 "No source",
                 "Server link",
               ].map((status) => (
@@ -84,7 +88,14 @@ export function Review() {
             <h2>{row.name}</h2>
             {row.leads.map((c) => (
               <div className="evidence" key={c.url + c.platform}>
-                <b>{c.platform} · Needs review</b>
+                <b>
+                  {c.platform} ·{" "}
+                  {c.category === "Documentation"
+                    ? "Docs only"
+                    : c.category === "Review"
+                      ? "Needs review"
+                      : c.category + " · Needs review"}
+                </b>
                 <p>{c.reason}</p>
                 <a href={c.url} target="_blank" rel="noreferrer">
                   {c.url.split("/").slice(3, 5).join("/")} ↗
@@ -122,7 +133,7 @@ export function Review() {
                   <p>
                     Archive folder
                     <br />
-                    {v.recipe.root}
+                    {v.recipe.root ?? "ZIP root"}
                   </p>
                   <p>
                     Target
@@ -145,8 +156,8 @@ export function Review() {
             ))}
             {row.unresolved.length > 0 && (
               <p className="notice">
-                No confirmed source for {row.unresolved.join(", ")}. Check
-                whether this ships with the launcher or uses another name.
+                No package source for {row.unresolved.join(", ")}. Check whether
+                this ships with the launcher or uses another name.
               </p>
             )}
             <h4>SERVER LISTINGS</h4>

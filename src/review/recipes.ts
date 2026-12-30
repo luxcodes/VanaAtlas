@@ -6,19 +6,22 @@ export const trials = archives.flatMap((archive) =>
     const origin = platform === "Ashita" ? "Ashita v4" : "Windower";
     const destination =
       ("destination" in recipe ? recipe.destination : undefined) ??
-      root.split("/").at(-1)!;
+      root?.split("/").at(-1);
+    if (!destination) throw Error("Missing trial destination: " + key);
     const id =
       platform.toLowerCase() +
       "-" +
       key.replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
     const snapshot = {
       version:
-        archive.ref.tag ?? recipe.version ?? archive.ref.sha?.slice(0, 12),
+        archive.ref.tag ??
+        ("version" in recipe ? recipe.version : undefined) ??
+        archive.ref.sha?.slice(0, 12),
       ref: archive.ref,
       url: archive.url,
       sha256: archive.sha256,
       recipe: {
-        root,
+        root: root ?? undefined,
         destination,
         files: files.map((path) => ({
           from: path,
@@ -43,7 +46,7 @@ export const trials = archives.flatMap((archive) =>
             {
               id,
               kind: "addon",
-              path: root,
+              path: root ?? files[0],
               origin,
               supports: [origin],
               versions: [snapshot],

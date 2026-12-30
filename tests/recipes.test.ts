@@ -4,7 +4,7 @@ import { trials } from "../src/review/recipes.ts";
 import { directory } from "../src/policies/index.ts";
 import { adapters } from "../src/core/install.ts";
 test("trial plans are scoped to an allowed name and platform without certifying a fork", () => {
-  assert.equal(trials.length, 133);
+  assert.equal(trials.length, 143);
   assert.equal(new Set(trials.map((t) => t.pkg.id)).size, trials.length);
   for (const { key, platform, pkg, version, addon } of trials) {
     assert.ok(
@@ -35,10 +35,10 @@ test("catalog tracks all original names and keeps untested sources separate", ()
   assert.equal(inventory.length, 552);
   assert.equal(backlog.length, 280);
   assert.deepEqual(
-    ["Layout tested", "Needs review", "No source"].map(
+    ["Layout tested", "Needs review", "Docs only", "No source"].map(
       (status) => backlog.filter((g) => g.status === status).length,
     ),
-    [127, 61, 92],
+    [137, 112, 5, 26],
   );
   for (const g of backlog)
     for (const c of g.leads) {
@@ -68,5 +68,46 @@ test("repository roots and nested packages map to exact runtime folders", () => 
           t.version.ref.type === "commit" ? t.version.ref.sha : "/",
         ),
     ),
+  );
+});
+test("documentation is not a package and legacy matches cannot enter the v4 trial list", () => {
+  const binder = backlog.find((g) => g.key === "binder")!;
+  assert.equal(binder.status, "Docs only");
+  assert.ok(binder.unresolved.includes("Windower"));
+  for (const group of backlog) {
+    for (const c of group.leads) {
+      assert.ok(
+        ["Legacy", "Native", "Standalone", "Documentation", "Review"].includes(
+          c.category,
+        ),
+      );
+      if (c.category === "Legacy") assert.equal(c.platform, "Ashita");
+      if (c.category === "Documentation")
+        assert.match(c.url, /^https:\/\/github\.com\/Windower\/docs\//);
+    }
+  }
+});
+test("ZIPs without a wrapper folder still install to a named directory", () => {
+  const hush = trials.find((t) => t.key === "hush")!;
+  assert.deepEqual(adapters["Ashita v4"].plan(hush.pkg, hush.version), [
+    { source: "hush.lua", path: "hush/hush.lua", config: false },
+  ]);
+});
+test("every linked project and recipe has a visible review record", () => {
+  const flattened = inventory.flatMap((g) => g.recipes);
+  assert.equal(flattened.length, trials.length);
+  for (const group of inventory) {
+    const keys = group.leads.map((c) => c.platform + ":" + c.url);
+    assert.equal(keys.length, new Set(keys).size);
+  }
+  const delay = inventory.find((g) => g.key === "delaymenot")!;
+  assert.equal(delay.status, "Needs review");
+  assert.deepEqual(delay.leads.map((c) => c.category).sort(), [
+    "Documentation",
+    "Review",
+  ]);
+  assert.equal(
+    backlog.find((g) => g.key === "cor tracker")?.leads[0].category,
+    "Legacy",
   );
 });

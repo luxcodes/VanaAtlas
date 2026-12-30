@@ -38,6 +38,18 @@ try {
       await apply(folder, pkg.origin, undefined, next, save);
       assert.equal(manifest.files.length, version.recipe.files.length);
       const files = manifest.files;
+      const unrelated = join(
+        folder,
+        version.recipe.destination,
+        "atlas-local-test.txt",
+      );
+      writeFileSync(unrelated, "untouched", { flag: "wx" });
+      assert.deepEqual(
+        files.map((f) => f.path).sort(),
+        version.recipe.files
+          .map((f) => version.recipe.destination + "/" + f.to)
+          .sort(),
+      );
       for (const f of files) {
         const dest = join(folder, f.path);
         assert.equal(hash(readFileSync(dest)), f.hash);
@@ -50,6 +62,7 @@ try {
         if (f.config) assert.equal(readFileSync(dest, "utf8"), "local");
         else assert.equal(existsSync(dest), false);
       }
+      assert.equal(readFileSync(unrelated, "utf8"), "untouched");
       count++;
     }
     console.log(items.length, url);
