@@ -24,3 +24,22 @@ The four server names are provisional and sample approvals are Unlisted. Server 
 ## Verify changes
 
 Run `pnpm check`, `pnpm test` and `pnpm build` before pushing. The tests use temporary directories and mock HTTPS. No game, Docker, hosted database or API credentials are required.
+
+## Windows builds from Linux
+
+[Windows Actions](https://github.com/luxcodes/VanaAtlas/actions/workflows/windows.yml) checks code pushes and pull requests targeting main. To build the latest main manually from this checkout, run
+
+```sh
+gh workflow run windows.yml --ref main
+gh run list --workflow windows.yml --limit 3
+```
+
+Use the run ID from the list in place of RUN_ID.
+
+```sh
+gh run watch RUN_ID --exit-status
+gh run download RUN_ID -n Windows-preview -D out/preview
+gh run download RUN_ID -n VanaAtlas-win-x64 -D out/windows
+```
+
+The Windows x64 job runs type checks and tests, packages Electron, starts the executable in an isolated profile and checks for the desktop demo catalog before capturing a screenshot. Artifacts expire after seven days. Pull requests upload only the screenshot. For manual and main builds, extract the entire unsigned development build on Windows and run VanaAtlas.exe with its supporting files alongside it. No game installation is needed for the smoke test.

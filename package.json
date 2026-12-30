@@ -5,6 +5,8 @@
   "main": "dist/main.cjs",
   "scripts": {
     "build": "node build.mjs",
+    "package:win": "pnpm build && node scripts/package-win.mjs",
+    "smoke:win": "node scripts/smoke-win.mjs",
     "start": "pnpm build && electron .",
     "preview": "node build.mjs --preview",
     "check": "tsc --noEmit",

@@ -1,3 +1,4 @@
+import { smoke } from "./smoke.ts";
 import { app, BrowserWindow, dialog, ipcMain, shell } from "electron";
 import { join } from "node:path";
 import { openStore } from "./store.ts";
@@ -57,6 +58,15 @@ else
       return store.run(cmd);
     });
     app.on("will-quit", () => store.close());
-    void win.loadFile(join(__dirname, "index.html"));
+    const loaded = win.loadFile(join(__dirname, "index.html"));
+    if (process.argv.includes("--smoke-test")) {
+      loaded
+        .then(() => smoke(win))
+        .then(() => app.quit())
+        .catch((error) => {
+          console.error(error);
+          app.exit(1);
+        });
+    }
   });
 app.on("window-all-closed", () => app.quit());
