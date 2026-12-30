@@ -4,7 +4,7 @@ import { trials } from "../src/review/recipes.ts";
 import { directory } from "../src/policies/index.ts";
 import { adapters } from "../src/core/install.ts";
 test("trial plans are scoped to an allowed name and platform without certifying a fork", () => {
-  assert.equal(trials.length, 111);
+  assert.equal(trials.length, 133);
   assert.equal(new Set(trials.map((t) => t.pkg.id)).size, trials.length);
   for (const { key, platform, pkg, version, addon } of trials) {
     assert.ok(
@@ -38,7 +38,7 @@ test("catalog tracks all original names and keeps untested sources separate", ()
     ["Layout tested", "Needs review", "No source"].map(
       (status) => backlog.filter((g) => g.status === status).length,
     ),
-    [105, 61, 114],
+    [127, 61, 92],
   );
   for (const g of backlog)
     for (const c of g.leads) {
@@ -47,4 +47,26 @@ test("catalog tracks all original names and keeps untested sources separate", ()
       assert.ok(g.entries.some((e) => e.platform === c.platform));
       assert.ok(!g.recipes.some((t) => t.platform === c.platform));
     }
+});
+test("repository roots and nested packages map to exact runtime folders", () => {
+  const trial = (key: string) => trials.find((t) => t.key === key)!;
+  const dparty = trial("dparty").version.recipe;
+  assert.match(dparty.root!, /^DParty-[a-f0-9]{40}$/);
+  assert.equal(dparty.destination, "DParty");
+  assert.ok(dparty.files.find((f) => f.to === "data/settings.xml")?.config);
+  assert.equal(trial("tirem/emotes").version.recipe.destination, "Emotes");
+  assert.deepEqual(
+    trial("eramobdrops")
+      .version.recipe.files.map((f) => f.to)
+      .sort(),
+    ["EraMobDrops.lua", "mobs_drops.db"],
+  );
+  assert.ok(
+    trials.every(
+      (t) =>
+        !t.version.recipe.destination?.includes(
+          t.version.ref.type === "commit" ? t.version.ref.sha : "/",
+        ),
+    ),
+  );
 });

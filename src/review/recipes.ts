@@ -4,7 +4,9 @@ export const trials = archives.flatMap((archive) =>
   archive.recipes.map((recipe) => {
     const { key, root, files, config, platform } = recipe;
     const origin = platform === "Ashita" ? "Ashita v4" : "Windower";
-    const destination = root.split("/").at(-1)!;
+    const destination =
+      ("destination" in recipe ? recipe.destination : undefined) ??
+      root.split("/").at(-1)!;
     const id =
       platform.toLowerCase() +
       "-" +

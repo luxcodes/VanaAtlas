@@ -79,7 +79,6 @@ Names here may be launcher components, standalone tools or aliases.
 - addon_manager — Windower
 - Antiemote — Ashita
 - Ashitacast — Ashita
-- atreplace — Windower
 - Att — Ashita
 - Attendance — Ashita, Windower
 - Audible — Ashita, Windower
@@ -97,7 +96,6 @@ Names here may be launcher components, standalone tools or aliases.
 - ConsolidatedUI — Ashita
 - Cor Tracker — Ashita
 - Customhud — Ashita
-- CutsceneAddonHider — Windower
 - DashCam — Ashita, Windower
 - Debuff Tracker — Ashita
 - DebugZone — Ashita
@@ -105,21 +103,12 @@ Names here may be launcher components, standalone tools or aliases.
 - DelayMeNot — Windower
 - DiscordRPC — Ashita
 - Don't Drop The Soap — Ashita
-- DParty — Windower
 - DressMe — Ashita, Windower
 - Duration — Ashita
 - Enemybarbasic — Windower
 - EnemyBuffs — Ashita
 - EnemyList — Windower
-- ENMs — Ashita
-- EraDebuffed — Windower
-- EraDistancePlus — Windower
-- EraMobDrops — Windower
-- EraPointWatch — Windower
-- EraScoreboard — Windower
 - event13helper — Windower
-- Expmon — Ashita, Windower
-- Fadeout — Ashita
 - FFXIChatlogMemloc — Standalone
 - Ffxidb — Windower
 - ffxidbevents — Windower
@@ -131,9 +120,6 @@ Names here may be launcher components, standalone tools or aliases.
 - Greed — Ashita, Windower
 - HitboxDisplay — Ashita
 - Hush — Ashita
-- hXI-Zzfps — Ashita
-- hxigather — Windower
-- hxinv — Ashita
 - Ibar — Ashita
 - infoBoxes — Windower
 - Journal — Ashita
@@ -146,24 +132,18 @@ Names here may be launcher components, standalone tools or aliases.
 - Lotomatic — Ashita
 - MacroMaster — Ashita
 - Me — Ashita
-- minimapcontrol — Ashita
-- MobLevel — Windower
 - Mountmuzzle — Ashita
 - NBA Jam — Ashita
-- Nocombat — Ashita
 - npcbox — Windower
 - Packetflow — Ashita
 - Parse Action Packet — Ashita
-- PartyHints — Windower
 - Pbar — Ashita
-- Plugin Manager — Windower
 - PluginManager — Windower
 - Pull — Ashita
 - pupswap — Ashita, Windower
 - questtracker — Windower
 - Revisible — Windower
 - ruptchat — Windower
-- SearchQuotes — Ashita
 - SetAffinity — Windower
 - Sh_tlist — Windower
 - SpellChecker — Windower
@@ -171,14 +151,12 @@ Names here may be launcher components, standalone tools or aliases.
 - StratagemCounter — Windower
 - Targetbar — Windower
 - Taxi — Ashita
-- tirem/emotes — Ashita
 - TrueFont — Ashita
 - tTimers (Iparanza) — Ashita
 - tTimers (Rhaba) — Ashita
 - TurnAround — Ashita
 - UIBegone — Ashita
 - Vana'Dial — Ashita
-- WarnMe — Windower
 - Watchexp — Ashita
 - WhoGot — Ashita
 - WinControl — Windower
@@ -204,6 +182,7 @@ Names here may be launcher components, standalone tools or aliases.
 - Config — Windower
 - Diagnostics — Ashita
 - Equipviewer — Ashita
+- Expmon — Windower
 - GearInfo — Ashita
 - Giltracker — Ashita
 - HXIClam — Windower
@@ -229,6 +208,7 @@ Names here may be launcher components, standalone tools or aliases.
 |---|---|---|---|---|
 | Allmaps | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/allmaps) | a8074265f9be | 1 |
 | Aspect | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/aspect) | a8074265f9be | 1 |
+| atreplace | Windower | [lili-ffxi/FFXI-Addons](https://github.com/lili-ffxi/FFXI-Addons/tree/63cd875153d00f9ed0f00d5f08e4db5f45f7c224/atreplace) | 63cd875153d0 | 1 |
 | AzureSets | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/azureSets) | 5a35aeffa01a | 1 |
 | Barfiller | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/barfiller) | 5a35aeffa01a | 5 |
 | Battlemod | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/battlemod) | 5a35aeffa01a | 7 |
@@ -254,19 +234,29 @@ Names here may be launcher components, standalone tools or aliases.
 | Config | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/config) | a8074265f9be | 1 |
 | ConsoleBG | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/ConsoleBG) | 5a35aeffa01a | 1 |
 | Craftmon | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/craftmon) | a8074265f9be | 1 |
+| CutsceneAddonHider | Windower | [StarlitGhost/CutsceneAddonHider](https://github.com/StarlitGhost/CutsceneAddonHider/tree/51a0ecf81812d07db2191adaaeff8413b48047dd/) | 51a0ecf81812 | 1 |
 | Deeps (Relliko) | Ashita | [relliko/Deeps](https://github.com/relliko/Deeps/releases/tag/v2.2.2) | v2.2.2 | 6 |
 | Diagnostics | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/diagnostics) | 5a35aeffa01a | 1 |
 | Digger | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/digger) | 5a35aeffa01a | 2 |
 | Distance | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/distance) | 5a35aeffa01a | 1 |
 | Distance | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/distance) | a8074265f9be | 1 |
 | DistancePlus | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/DistancePlus) | 5a35aeffa01a | 1 |
+| DParty | Windower | [Petewilmer/DParty](https://github.com/Petewilmer/DParty/tree/07dbe4c38bafc945dd0311270cb52a01d76efc77/) | 07dbe4c38baf | 2 |
 | Drawdistance | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/drawdistance) | a8074265f9be | 1 |
 | Dressup | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/DressUp) | 5a35aeffa01a | 11 |
 | EasyNuke | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/EasyNuke) | 5a35aeffa01a | 1 |
+| ENMs | Ashita | [benrandallswg/enms_addon](https://github.com/benrandallswg/enms_addon/tree/b0ef745b852bdbe04cc5a5e1debd573c11dbe641/) | b0ef745b852b | 1 |
 | Enternity | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/enternity) | 5a35aeffa01a | 1 |
 | Enternity | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/enternity) | a8074265f9be | 1 |
 | Equipmon | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/equipmon) | a8074265f9be | 5 |
 | Equipviewer | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/equipviewer) | 5a35aeffa01a | 3 |
+| EraDebuffed | Windower | [DiscipleOfEris/Windower4Addons](https://github.com/DiscipleOfEris/Windower4Addons/tree/0c5d80d7f0c7d08ccfa3153974bbb476ef5a5d3d/EraDebuffed) | 0c5d80d7f0c7 | 1 |
+| EraDistancePlus | Windower | [DiscipleOfEris/Windower4Addons](https://github.com/DiscipleOfEris/Windower4Addons/tree/0c5d80d7f0c7d08ccfa3153974bbb476ef5a5d3d/EraDistancePlus) | 0c5d80d7f0c7 | 1 |
+| EraMobDrops | Windower | [DiscipleOfEris/Windower4Addons](https://github.com/DiscipleOfEris/Windower4Addons/releases/tag/EraMobDrops-v1.6.3) | EraMobDrops- | 2 |
+| EraPointWatch | Windower | [DiscipleOfEris/Windower4Addons](https://github.com/DiscipleOfEris/Windower4Addons/tree/0c5d80d7f0c7d08ccfa3153974bbb476ef5a5d3d/EraPointWatch) | 0c5d80d7f0c7 | 3 |
+| EraScoreboard | Windower | [DiscipleOfEris/Windower4Addons](https://github.com/DiscipleOfEris/Windower4Addons/tree/0c5d80d7f0c7d08ccfa3153974bbb476ef5a5d3d/EraScoreboard) | 0c5d80d7f0c7 | 6 |
+| Expmon | Ashita | [InoUno/expmon](https://github.com/InoUno/expmon/tree/0026b39737f7a9837dd55d3f7a1ae082c09f926c/) | 0026b39737f7 | 1 |
+| Fadeout | Ashita | [poroburu/addons](https://github.com/poroburu/addons/tree/68d3f0a3298bb0bd9b74d971879c8d3df9f9171f/fadeout) | 68d3f0a3298b | 1 |
 | ffocolor | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/ffocolor) | 5a35aeffa01a | 2 |
 | Filterless | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/filterless) | a8074265f9be | 1 |
 | Filters | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/filters) | a8074265f9be | 1 |
@@ -276,6 +266,9 @@ Names here may be launcher components, standalone tools or aliases.
 | Giltracker | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/giltracker) | 5a35aeffa01a | 2 |
 | Hideconsole | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/hideconsole) | a8074265f9be | 1 |
 | Highlight | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/highlight) | 5a35aeffa01a | 5 |
+| hXI-Zzfps | Ashita | [Zanzah-Z/hXI-Zzfps](https://github.com/Zanzah-Z/hXI-Zzfps/tree/f6512d0f432960b75b67a2058c53f69e0bfed630/Zzfps) | f6512d0f4329 | 1 |
+| hxigather | Windower | [jimmy58663/hxigather](https://github.com/jimmy58663/hxigather/releases/tag/v0.0.3) | v0.0.3 | 2 |
+| hxinv | Ashita | [spkywt/hxinv](https://github.com/spkywt/hxinv/tree/8048d259a803dc7da33c3444277e772cca886be4/) | 8048d259a803 | 9 |
 | Ime | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/ime) | a8074265f9be | 1 |
 | Imguistyle | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/imguistyle) | a8074265f9be | 1 |
 | indinope | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/indinope) | 5a35aeffa01a | 1 |
@@ -294,14 +287,19 @@ Names here may be launcher components, standalone tools or aliases.
 | MacroChanger | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/macrochanger) | 5a35aeffa01a | 2 |
 | Macrofix | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/macrofix) | a8074265f9be | 1 |
 | Mapdot | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/mapdot) | a8074265f9be | 1 |
+| minimapcontrol | Ashita | [onimitch/ffxi-ashita-minimapcontrol](https://github.com/onimitch/ffxi-ashita-minimapcontrol/releases/tag/1.2.2) | 1.2.2 | 4 |
 | Mipmap | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/mipmap) | a8074265f9be | 1 |
 | MobDB | Ashita | [ThornyFFXI/mobdb](https://github.com/ThornyFFXI/mobdb/releases/tag/v1.25) | v1.25 | 297 |
+| MobLevel | Windower | [DiscipleOfEris/MobLevel](https://github.com/DiscipleOfEris/MobLevel/releases/tag/v1.2.0) | v1.2.0 | 2 |
 | Move | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/move) | a8074265f9be | 1 |
 | NoCampaignMusic | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/NoCampaignMusic) | 5a35aeffa01a | 1 |
+| Nocombat | Ashita | [ThornyFFXI/MiscAshita4](https://github.com/ThornyFFXI/MiscAshita4/tree/71a9474c2c8a54de2b4668be88d59e58b9880058/addons/nocombat) | 71a9474c2c8a | 1 |
 | Nostrum | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Nostrum) | 5a35aeffa01a | 22 |
 | NyzulHelper | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/NyzulHelper) | 5a35aeffa01a | 1 |
+| PartyHints | Windower | [rjtrenchard/partyhints](https://github.com/rjtrenchard/partyhints/tree/da95d71c79a2c8b1b76036d24d957302374e6ddb/) | da95d71c79a2 | 100 |
 | Petinfo | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/petinfo) | a8074265f9be | 1 |
 | PetTP | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/PetTP) | 5a35aeffa01a | 1 |
+| Plugin Manager | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/plugin_manager) | 5a35aeffa01a | 2 |
 | Pointwatch | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/pointwatch) | 5a35aeffa01a | 3 |
 | Porter | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/porter) | 5a35aeffa01a | 1 |
 | position_manager | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/position_manager) | 5a35aeffa01a | 1 |
@@ -310,6 +308,7 @@ Names here may be launcher components, standalone tools or aliases.
 | Respond | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/respond) | 5a35aeffa01a | 1 |
 | Rhombus | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Rhombus) | 5a35aeffa01a | 3 |
 | Scoreboard | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/scoreboard) | 5a35aeffa01a | 7 |
+| SearchQuotes | Ashita | [jquick/ashita-searchquotes](https://github.com/jquick/ashita-searchquotes/tree/6bade690cd08bc0b9a31f6839dc84930a8176db6/) | 6bade690cd08 | 1 |
 | Sexchange | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/sexchange) | a8074265f9be | 1 |
 | Shortcuts | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/shortcuts) | 5a35aeffa01a | 4 |
 | shoutHelper | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/shoutHelper) | 5a35aeffa01a | 4 |
@@ -331,6 +330,7 @@ Names here may be launcher components, standalone tools or aliases.
 | Tickle | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Tickle) | 5a35aeffa01a | 1 |
 | Timestamp | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/timestamp) | 5a35aeffa01a | 2 |
 | Timestamp | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/timestamp) | a8074265f9be | 1 |
+| tirem/emotes | Ashita | [tirem/Emotes](https://github.com/tirem/Emotes/tree/ab537b11121f36a4f9f5b9cdeb5339cb330a2d5f/Emotes) | ab537b11121f | 83 |
 | Tparty | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/TParty) | 5a35aeffa01a | 1 |
 | Tparty | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/tparty) | a8074265f9be | 1 |
 | Translate | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/translate) | 5a35aeffa01a | 4 |
@@ -338,3 +338,4 @@ Names here may be launcher components, standalone tools or aliases.
 | TrueSight | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/truesight) | a8074265f9be | 1 |
 | Update | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/update) | 5a35aeffa01a | 1 |
 | VisibleFavor | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/VisibleFavor) | 5a35aeffa01a | 1 |
+| WarnMe | Windower | [MarianArlt/warnme](https://github.com/MarianArlt/warnme/tree/21ff37f88d3b096368f949884351e1997c93900c/) | 21ff37f88d3b | 1 |

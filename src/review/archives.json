@@ -73,7 +73,8 @@
     {"key": "thtracker", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/thtracker", "files": ["thtracker.lua"], "config": [], "author": "Krizz"},
     {"key": "timestamp", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/timestamp", "files": ["data/settings.xml", "timestamp.lua"], "config": ["data/settings.xml"], "author": "Zohno", "version": "1.20131102"},
     {"key": "translate", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/translate", "files": ["dicts/bgthread_guide.lua", "dicts/captainhowdy_guide.lua", "katakana_to_romanji.lua", "translate.lua"], "config": [], "author": "Byrth", "version": "2.0.0.0"},
-    {"key": "update", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/update", "files": ["update.lua"], "config": [], "author": "Arcon", "version": "1.1.0.0"}
+    {"key": "update", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/update", "files": ["update.lua"], "config": [], "author": "Arcon", "version": "1.1.0.0"},
+    {"key": "plugin manager", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/plugin_manager", "files": ["data/settings.xml", "plugin_manager.lua"], "config": ["data/settings.xml"], "destination": "plugin_manager", "author": "Byrth", "version": "1.0"}
   ]
 },
 {
@@ -214,6 +215,229 @@
   "sha256": "b9b1995227fb0ae2f01aa6292f29434255cf3ac2611df0cb2d72991f077bd53c",
   "recipes": [
     {"key": "simplelog (spike2d)", "platform": "Ashita", "root": "simplelog", "files": ["colors.lua", "configuration.lua", "filters.lua", "lib/actionhandlers.lua", "lib/commandhandlers.lua", "lib/constants.lua", "lib/filetools.lua", "lib/functions.lua", "lib/packethandlers.lua", "lib/profilehandler.lua", "lib/res/action_messages.lua", "lib/res/items_grammar.lua", "lib/res/skills.lua", "lib/res/Utf8Sjis.tbl", "lib/shift_jis.lua", "lib/texthandlers.lua", "lib/ui.lua", "simplelog.lua"], "config": ["colors.lua", "configuration.lua", "filters.lua"], "author": "Created by Byrth, Ported by Spiken", "version": "0.10.1b"}
+  ]
+},
+{
+  "repo": "DiscipleOfEris/Windower4Addons",
+  "ref": {
+    "type": "commit",
+    "sha": "0c5d80d7f0c7d08ccfa3153974bbb476ef5a5d3d"
+  },
+  "url": "https://github.com/DiscipleOfEris/Windower4Addons/archive/0c5d80d7f0c7d08ccfa3153974bbb476ef5a5d3d.zip",
+  "sha256": "5a7e8aa96e221606b3ae32576e6b341d0dcf55c710700941bf1be99a3bb76173",
+  "recipes": [
+    {"key": "eradebuffed", "platform": "Windower", "root": "Windower4Addons-0c5d80d7f0c7d08ccfa3153974bbb476ef5a5d3d/EraDebuffed", "files": ["EraDebuffed.lua"], "config": [], "destination": "EraDebuffed", "author": "Xathe (Asura), DiscipleOfEris", "version": "1.0.0"},
+    {"key": "eradistanceplus", "platform": "Windower", "root": "Windower4Addons-0c5d80d7f0c7d08ccfa3153974bbb476ef5a5d3d/EraDistancePlus", "files": ["EraDistancePlus.lua"], "config": [], "destination": "EraDistancePlus", "author": "Sammeh, DiscipleOfEris", "version": "1.1.0"},
+    {"key": "erapointwatch", "platform": "Windower", "root": "Windower4Addons-0c5d80d7f0c7d08ccfa3153974bbb476ef5a5d3d/EraPointWatch", "files": ["EraPointWatch.lua", "message_ids.lua", "statics.lua"], "config": [], "destination": "EraPointWatch", "author": "Byrth, DiscipleOfEris", "version": "1.0.0"},
+    {"key": "erascoreboard", "platform": "Windower", "root": "Windower4Addons-0c5d80d7f0c7d08ccfa3153974bbb476ef5a5d3d/EraScoreboard", "files": ["EraScoreboard.lua", "damagedb.lua", "display.lua", "dpsclock.lua", "mergedplayer.lua", "player.lua"], "config": [], "destination": "EraScoreboard", "author": "Suji, DiscipleOfEris", "version": "1.0.0"}
+  ]
+},
+{
+  "repo": "DiscipleOfEris/Windower4Addons",
+  "ref": {
+    "type": "release",
+    "tag": "EraMobDrops-v1.6.3",
+    "releaseId": "104152534"
+  },
+  "url": "https://github.com/DiscipleOfEris/Windower4Addons/releases/download/EraMobDrops-v1.6.3/EraMobDrops-v1.6.3.zip",
+  "sha256": "36d1e801d8ec302c0a8e1e6e4f14d700356ba54b95328c32948e4a4d47b0aba4",
+  "recipes": [
+    {"key": "eramobdrops", "platform": "Windower", "root": "EraMobDrops", "files": ["EraMobDrops.lua", "mobs_drops.db"], "config": [], "destination": "EraMobDrops", "author": "DiscipleOfEris", "version": "1.6.3"}
+  ]
+},
+{
+  "repo": "DiscipleOfEris/MobLevel",
+  "ref": {
+    "type": "release",
+    "tag": "v1.2.0",
+    "releaseId": "14795962"
+  },
+  "url": "https://github.com/DiscipleOfEris/MobLevel/releases/download/v1.2.0/MobLevel-v1.2.0.zip",
+  "sha256": "6cef612b74d6e7c065cc5e12702b3f9d753b748e506093302b85c8707f806abf",
+  "recipes": [
+    {"key": "moblevel", "platform": "Windower", "root": "MobLevel", "files": ["moblevel.lua", "statics.lua"], "config": [], "destination": "MobLevel", "author": "DiscipleOfEris", "version": "1.2.0"}
+  ]
+},
+{
+  "repo": "lili-ffxi/FFXI-Addons",
+  "ref": {
+    "type": "commit",
+    "sha": "63cd875153d00f9ed0f00d5f08e4db5f45f7c224"
+  },
+  "url": "https://github.com/lili-ffxi/FFXI-Addons/archive/63cd875153d00f9ed0f00d5f08e4db5f45f7c224.zip",
+  "sha256": "a21364c81e54dbefd2de12228c4ac186475899f9c8bb4145a69e30f4fd95283e",
+  "recipes": [
+    {"key": "atreplace", "platform": "Windower", "root": "FFXI-Addons-63cd875153d00f9ed0f00d5f08e4db5f45f7c224/atreplace", "files": ["atreplace.lua"], "config": [], "destination": "atreplace", "author": "Lili", "version": "1.4.4"}
+  ]
+},
+{
+  "repo": "Petewilmer/DParty",
+  "ref": {
+    "type": "commit",
+    "sha": "07dbe4c38bafc945dd0311270cb52a01d76efc77"
+  },
+  "url": "https://github.com/Petewilmer/DParty/archive/07dbe4c38bafc945dd0311270cb52a01d76efc77.zip",
+  "sha256": "32ee532d50e1a61222c9f6615abc150835a6d045a62d456c5fe1d229c7d5c823",
+  "recipes": [
+    {"key": "dparty", "platform": "Windower", "root": "DParty-07dbe4c38bafc945dd0311270cb52a01d76efc77", "files": ["DParty.lua", "data/settings.xml"], "config": ["data/settings.xml"], "destination": "DParty", "author": "Miang", "version": "0.1"}
+  ]
+},
+{
+  "repo": "StarlitGhost/CutsceneAddonHider",
+  "ref": {
+    "type": "commit",
+    "sha": "51a0ecf81812d07db2191adaaeff8413b48047dd"
+  },
+  "url": "https://github.com/StarlitGhost/CutsceneAddonHider/archive/51a0ecf81812d07db2191adaaeff8413b48047dd.zip",
+  "sha256": "f2309ddd62b9dc0af7c2d1fef8523daaf709eb7b4af1ee5c33df28a468ba69bc",
+  "recipes": [
+    {"key": "cutsceneaddonhider", "platform": "Windower", "root": "CutsceneAddonHider-51a0ecf81812d07db2191adaaeff8413b48047dd", "files": ["CutsceneAddonHider.lua"], "config": [], "destination": "CutsceneAddonHider", "author": "Ghosty", "version": "0.1"}
+  ]
+},
+{
+  "repo": "rjtrenchard/partyhints",
+  "ref": {
+    "type": "commit",
+    "sha": "da95d71c79a2c8b1b76036d24d957302374e6ddb"
+  },
+  "url": "https://github.com/rjtrenchard/partyhints/archive/da95d71c79a2c8b1b76036d24d957302374e6ddb.zip",
+  "sha256": "a8de8691b756d5039acb6265945517ae6d002c5c925a052d113e0e64cdabe6a9",
+  "recipes": [
+    {"key": "partyhints", "platform": "Windower", "root": "partyhints-da95d71c79a2c8b1b76036d24d957302374e6ddb", "files": ["icondb.lua", "icons/16x16/12306.bmp", "icons/16x16/1239.bmp", "icons/16x16/16450.bmp", "icons/16x16/16705.bmp", "icons/16x16/16774.bmp", "icons/16x16/16960.bmp", "icons/16x16/17049.bmp", "icons/16x16/17152.bmp", "icons/16x16/17303.bmp", "icons/16x16/17507.bmp", "icons/16x16/17938.bmp", "icons/16x16/19224.bmp", "icons/16x16/21446.bmp", "icons/16x16/27663.bmp", "icons/16x16/27664.bmp", "icons/16x16/27665.bmp", "icons/16x16/27666.bmp", "icons/16x16/27667.bmp", "icons/16x16/27668.bmp", "icons/16x16/27669.bmp", "icons/16x16/27670.bmp", "icons/16x16/27671.bmp", "icons/16x16/27672.bmp", "icons/16x16/27673.bmp", "icons/16x16/27674.bmp", "icons/16x16/27675.bmp", "icons/16x16/27676.bmp", "icons/16x16/27677.bmp", "icons/16x16/27678.bmp", "icons/16x16/27679.bmp", "icons/16x16/27680.bmp", "icons/16x16/27681.bmp", "icons/16x16/27683.bmp", "icons/16x16/27786.bmp", "icons/16x16/27787.bmp", "icons/16x16/3025.bmp", "icons/16x16/4902.bmp", "icons/16x16/4947.bmp", "icons/16x16/8194.bmp", "icons/16x16/9832.bmp", "icons/16x16/9838.bmp", "icons/16x16/9841.bmp", "icons/16x16/Button-Help-icon.bmp", "icons/16x16/FAQ-icon-red.bmp", "icons/16x16/FAQ-icon.bmp", "icons/32x32/12306.bmp", "icons/32x32/1239.bmp", "icons/32x32/16450.bmp", "icons/32x32/16705.bmp", "icons/32x32/16774.bmp", "icons/32x32/16960.bmp", "icons/32x32/17049.bmp", "icons/32x32/17152.bmp", "icons/32x32/17303.bmp", "icons/32x32/17507.bmp", "icons/32x32/17938.bmp", "icons/32x32/19224.bmp", "icons/32x32/21446.bmp", "icons/32x32/27663.bmp", "icons/32x32/27664.bmp", "icons/32x32/27665.bmp", "icons/32x32/27666.bmp", "icons/32x32/27667.bmp", "icons/32x32/27668.bmp", "icons/32x32/27669.bmp", "icons/32x32/27670.bmp", "icons/32x32/27671.bmp", "icons/32x32/27672.bmp", "icons/32x32/27673.bmp", "icons/32x32/27674.bmp", "icons/32x32/27675.bmp", "icons/32x32/27676.bmp", "icons/32x32/27677.bmp", "icons/32x32/27678.bmp", "icons/32x32/27679.bmp", "icons/32x32/27680.bmp", "icons/32x32/27681.bmp", "icons/32x32/27683.bmp", "icons/32x32/27786.bmp", "icons/32x32/27787.bmp", "icons/32x32/3025.bmp", "icons/32x32/4902.bmp", "icons/32x32/4947.bmp", "icons/32x32/8194.bmp", "icons/32x32/9832.bmp", "icons/32x32/9841.bmp", "icons/32x32/Button-Help-icon-red.bmp", "icons/32x32/Button-Help-icon.bmp", "icons/8x8/blue.bmp", "icons/8x8/green.bmp", "icons/8x8/red.bmp", "icons/8x8/yellow.bmp", "img/alliance.png", "img/anon.png", "img/checked.png", "img/trusts.png", "img/unchecked.png", "partyhints.lua", "trusts.lua"], "config": [], "destination": "partyhints", "author": "rjt", "version": "1.4.5"}
+  ]
+},
+{
+  "repo": "MarianArlt/warnme",
+  "ref": {
+    "type": "commit",
+    "sha": "21ff37f88d3b096368f949884351e1997c93900c"
+  },
+  "url": "https://github.com/MarianArlt/warnme/archive/21ff37f88d3b096368f949884351e1997c93900c.zip",
+  "sha256": "89f8b5e274d9c28c5ea8f0eb2d67d44a9e584554d3321a0d12bf039945dfbe7a",
+  "recipes": [
+    {"key": "warnme", "platform": "Windower", "root": "warnme-21ff37f88d3b096368f949884351e1997c93900c", "files": ["warnme.lua"], "config": [], "destination": "warnme", "author": "Deridjian", "version": "1.0"}
+  ]
+},
+{
+  "repo": "tirem/Emotes",
+  "ref": {
+    "type": "commit",
+    "sha": "ab537b11121f36a4f9f5b9cdeb5339cb330a2d5f"
+  },
+  "url": "https://github.com/tirem/Emotes/archive/ab537b11121f36a4f9f5b9cdeb5339cb330a2d5f.zip",
+  "sha256": "1ef9cc0da2409984d426f8e03e46eae8be954181f06065a1ac57120ca35950fe",
+  "recipes": [
+    {"key": "tirem/emotes", "platform": "Ashita", "root": "Emotes-ab537b11121f36a4f9f5b9cdeb5339cb330a2d5f/Emotes", "files": ["Emotes.lua", "Resources/Aim.png", "Resources/Amazed.png", "Resources/Angry.png", "Resources/Bell.png", "Resources/Blush.png", "Resources/Bow.png", "Resources/Cheer.png", "Resources/Clap.png", "Resources/Comfort.png", "Resources/Cry.png", "Resources/Dance.png", "Resources/Dance1.png", "Resources/Dance2.png", "Resources/Dance3.png", "Resources/Dance4.png", "Resources/Disgusted.png", "Resources/Doubt.png", "Resources/Doze.png", "Resources/Emotes.png", "Resources/Farewell.png", "Resources/Fume.png", "Resources/Goodbye.png", "Resources/Grin.png", "Resources/Huh.png", "Resources/Hurray.png", "Resources/Jobs/blm.png", "Resources/Jobs/blu.png", "Resources/Jobs/brd.png", "Resources/Jobs/bst.png", "Resources/Jobs/cor.png", "Resources/Jobs/credits.txt", "Resources/Jobs/dnc.png", "Resources/Jobs/drg.png", "Resources/Jobs/drk.png", "Resources/Jobs/geo.png", "Resources/Jobs/mnk.png", "Resources/Jobs/nin.png", "Resources/Jobs/pld.png", "Resources/Jobs/pup.png", "Resources/Jobs/rdm.png", "Resources/Jobs/rng.png", "Resources/Jobs/run.png", "Resources/Jobs/sam.png", "Resources/Jobs/sch.png", "Resources/Jobs/smn.png", "Resources/Jobs/thf.png", "Resources/Jobs/war.png", "Resources/Jobs/whm.png", "Resources/Joy.png", "Resources/Jump.png", "Resources/Kneel.png", "Resources/Laugh.png", "Resources/Muted.png", "Resources/No.png", "Resources/Nod.png", "Resources/Panic.png", "Resources/Point.png", "Resources/Poke.png", "Resources/Praise.png", "Resources/Psych.png", "Resources/Salute.png", "Resources/Shocked.png", "Resources/Sigh.png", "Resources/Sit.png", "Resources/SitChair.png", "Resources/Slap.png", "Resources/Smile.png", "Resources/Stagger.png", "Resources/Stare.png", "Resources/Sulk.png", "Resources/Surprised.png", "Resources/Think.png", "Resources/Toss.png", "Resources/Upset.png", "Resources/Wave.png", "Resources/Welcome.png", "Resources/X.png", "Resources/Yes.png", "Resources/blank.png", "Resources/frame.png", "helpers.lua", "types.lua"], "config": [], "destination": "Emotes", "author": "Tirem & Kidogo", "version": "1.0"}
+  ]
+},
+{
+  "repo": "ThornyFFXI/MiscAshita4",
+  "ref": {
+    "type": "commit",
+    "sha": "71a9474c2c8a54de2b4668be88d59e58b9880058"
+  },
+  "url": "https://github.com/ThornyFFXI/MiscAshita4/archive/71a9474c2c8a54de2b4668be88d59e58b9880058.zip",
+  "sha256": "89edeca767ce0fbed588e0d75a68607ba418795b3d04cd3fb9b5e26d9555069e",
+  "recipes": [
+    {"key": "nocombat", "platform": "Ashita", "root": "MiscAshita4-71a9474c2c8a54de2b4668be88d59e58b9880058/addons/nocombat", "files": ["nocombat.lua"], "config": [], "destination": "nocombat", "author": "Thorny", "version": "1.0"}
+  ]
+},
+{
+  "repo": "onimitch/ffxi-ashita-minimapcontrol",
+  "ref": {
+    "type": "release",
+    "tag": "1.2.2",
+    "releaseId": "178565583"
+  },
+  "url": "https://github.com/onimitch/ffxi-ashita-minimapcontrol/releases/download/1.2.2/MinimapControl_1.2.2.zip",
+  "sha256": "93c8a91f99f40f83ab640153ebd3000880dc9bf4a40dfaa6cba17c1a9dcb9a8a",
+  "recipes": [
+    {"key": "minimapcontrol", "platform": "Ashita", "root": "MinimapControl", "files": ["defaults.lua", "defines.lua", "helpers.lua", "minimapcontrol.lua"], "config": [], "destination": "MinimapControl", "author": "onimitch", "version": "1.2.2"}
+  ]
+},
+{
+  "repo": "spkywt/hxinv",
+  "ref": {
+    "type": "commit",
+    "sha": "8048d259a803dc7da33c3444277e772cca886be4"
+  },
+  "url": "https://github.com/spkywt/hxinv/archive/8048d259a803dc7da33c3444277e772cca886be4.zip",
+  "sha256": "1f7874ba7da98a5d0afd1296dbc3eabda1b30f38fc09780cb39a2725b890e87c",
+  "recipes": [
+    {"key": "hxinv", "platform": "Ashita", "root": "hxinv-8048d259a803dc7da33c3444277e772cca886be4", "files": ["constants.lua", "defaults.lua", "helpers.lua", "hxinv.lua", "images/65535.png", "images/locked.png", "images/sack.png", "images/x.png", "item_sort.lua"], "config": [], "destination": "hxinv", "author": "Espe (spkywt)", "version": "1.0.1"}
+  ]
+},
+{
+  "repo": "poroburu/addons",
+  "ref": {
+    "type": "commit",
+    "sha": "68d3f0a3298bb0bd9b74d971879c8d3df9f9171f"
+  },
+  "url": "https://github.com/poroburu/addons/archive/68d3f0a3298bb0bd9b74d971879c8d3df9f9171f.zip",
+  "sha256": "4d45241d143adecddd5cbdab271e3d8ec9d765ec34c4b54ab3491949d397c7d9",
+  "recipes": [
+    {"key": "fadeout", "platform": "Ashita", "root": "addons-68d3f0a3298bb0bd9b74d971879c8d3df9f9171f/fadeout", "files": ["fadeout.lua"], "config": [], "destination": "fadeout", "author": "Poroburu", "version": "1.2.0"}
+  ]
+},
+{
+  "repo": "InoUno/expmon",
+  "ref": {
+    "type": "commit",
+    "sha": "0026b39737f7a9837dd55d3f7a1ae082c09f926c"
+  },
+  "url": "https://github.com/InoUno/expmon/archive/0026b39737f7a9837dd55d3f7a1ae082c09f926c.zip",
+  "sha256": "1ec9483637295e80476f13a9637ab14d5431d4317346b0c01adc7a690e6f9454",
+  "recipes": [
+    {"key": "expmon", "platform": "Ashita", "root": "expmon-0026b39737f7a9837dd55d3f7a1ae082c09f926c", "files": ["expmon.lua"], "config": [], "destination": "expmon", "author": "InoUno", "version": "3.0.0"}
+  ]
+},
+{
+  "repo": "jquick/ashita-searchquotes",
+  "ref": {
+    "type": "commit",
+    "sha": "6bade690cd08bc0b9a31f6839dc84930a8176db6"
+  },
+  "url": "https://github.com/jquick/ashita-searchquotes/archive/6bade690cd08bc0b9a31f6839dc84930a8176db6.zip",
+  "sha256": "2329ff067f49404fdcc73f863b6fe4779d02cd85cb0511fe4aa5d0f2a1d30479",
+  "recipes": [
+    {"key": "searchquotes", "platform": "Ashita", "root": "ashita-searchquotes-6bade690cd08bc0b9a31f6839dc84930a8176db6", "files": ["searchquotes.lua"], "config": [], "destination": "searchquotes", "author": "jquick", "version": "1.0.0"}
+  ]
+},
+{
+  "repo": "benrandallswg/enms_addon",
+  "ref": {
+    "type": "commit",
+    "sha": "b0ef745b852bdbe04cc5a5e1debd573c11dbe641"
+  },
+  "url": "https://github.com/benrandallswg/enms_addon/archive/b0ef745b852bdbe04cc5a5e1debd573c11dbe641.zip",
+  "sha256": "6a161f268aaa0a006c05922e449b4792e1481378776edd6f8d55c51ebf450fb0",
+  "recipes": [
+    {"key": "enms", "platform": "Ashita", "root": "enms_addon-b0ef745b852bdbe04cc5a5e1debd573c11dbe641", "files": ["enms.lua"], "config": [], "destination": "enms", "author": "Lorinth", "version": "0.1"}
+  ]
+},
+{
+  "repo": "Zanzah-Z/hXI-Zzfps",
+  "ref": {
+    "type": "commit",
+    "sha": "f6512d0f432960b75b67a2058c53f69e0bfed630"
+  },
+  "url": "https://github.com/Zanzah-Z/hXI-Zzfps/archive/f6512d0f432960b75b67a2058c53f69e0bfed630.zip",
+  "sha256": "37240148b8375fc347fe511e4beeddda9a35b484474b7c5df8b740b88304a5fc",
+  "recipes": [
+    {"key": "hxi-zzfps", "platform": "Ashita", "root": "hXI-Zzfps-f6512d0f432960b75b67a2058c53f69e0bfed630/Zzfps", "files": ["Zzfps.lua"], "config": [], "destination": "Zzfps", "author": "Zanzah", "version": "2.6"}
+  ]
+},
+{
+  "repo": "jimmy58663/hxigather",
+  "ref": {
+    "type": "release",
+    "tag": "v0.0.3",
+    "releaseId": "159475875"
+  },
+  "url": "https://github.com/jimmy58663/hxigather/releases/download/v0.0.3/hxigather-beta-0.0.3.zip",
+  "sha256": "7601a6749067b851386dac9446036e8bd07493a42a884de941640957921edec7",
+  "recipes": [
+    {"key": "hxigather", "platform": "Windower", "root": "hxigather", "files": ["hxigather.lua", "itemdata.lua"], "config": [], "destination": "hxigather", "author": "jimmy58663", "version": "0.0.3"}
   ]
 }
 ]
