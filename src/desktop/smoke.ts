@@ -13,6 +13,15 @@ export async function smoke(win: BrowserWindow) {
  `);
     if (ready) {
       await delay(300);
+      await win.webContents.executeJavaScript(
+        "document.querySelector('#review').click()",
+      );
+      await delay(400);
+      const review = await win.webContents.executeJavaScript(`
+        document.querySelectorAll('.review button.item').length >= 552 &&
+        document.querySelector('.review').innerText.includes('Layout tested')
+      `);
+      if (!review) throw Error("Source directory failed to render");
       const image = await win.webContents.capturePage();
       if (image.isEmpty()) throw Error("Empty Windows screenshot");
       await writeFile(

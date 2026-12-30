@@ -12,6 +12,7 @@ import {
 import type { State, Command, Bridge } from "../core/client.ts";
 import { preview, state } from "./preview.ts";
 import "./app.css";
+import { Review } from "./review.tsx";
 import { Policies } from "./policies.tsx";
 const call = (window as Window & { atlas?: Bridge }).atlas ?? preview;
 function Mark({ n = 0 }: { n?: number }) {
@@ -31,7 +32,8 @@ function Mark({ n = 0 }: { n?: number }) {
   );
 }
 function App() {
-  const [policies, showPolicies] = useState(true);
+  const [view, setView] = useState("policies");
+  const policies = view === "policies";
   const [s, set] = useState<State | undefined>(
       call === preview ? state : undefined,
     ),
@@ -123,18 +125,25 @@ function App() {
         <strong>VanaAtlas</strong>
         <span>FFXI ADDON MANAGER</span>
         <nav aria-label="View">
-          <button aria-pressed={policies} onClick={() => showPolicies(true)}>
+          <button aria-pressed={policies} onClick={() => setView("policies")}>
             Server approvals
           </button>
           <button
-            id="open-catalog"
-            aria-pressed={!policies}
-            onClick={() => showPolicies(false)}
+            id="review"
+            aria-pressed={view === "review"}
+            onClick={() => setView("review")}
           >
-            {s.demo ? "Demo catalog" : "Catalog"}
+            Addon catalog
+          </button>
+          <button
+            id="open-catalog"
+            aria-pressed={view === "install"}
+            onClick={() => setView("install")}
+          >
+            {s.demo ? "Install demo" : "Installer"}
           </button>
         </nav>
-        {!policies && (
+        {view === "install" && (
           <>
             <small>
               {s.checked
@@ -145,7 +154,9 @@ function App() {
           </>
         )}
       </header>
-      {policies ? (
+      {view === "review" ? (
+        <Review />
+      ) : policies ? (
         <Policies />
       ) : (
         <main>

@@ -29,3 +29,22 @@ test("Chains server variants and SimpleLog forks stay independent", () => {
     assert.notEqual(variants[0].version.url, variants[1].version.url);
   }
 });
+
+import { inventory, backlog } from "../src/review/index.ts";
+test("catalog tracks all original names and keeps untested sources separate", () => {
+  assert.equal(inventory.length, 552);
+  assert.equal(backlog.length, 280);
+  assert.deepEqual(
+    ["Layout tested", "Needs review", "No source"].map(
+      (status) => backlog.filter((g) => g.status === status).length,
+    ),
+    [105, 61, 114],
+  );
+  for (const g of backlog)
+    for (const c of g.leads) {
+      assert.equal(new URL(c.url).origin, "https://github.com");
+      assert.ok(c.reason);
+      assert.ok(g.entries.some((e) => e.platform === c.platform));
+      assert.ok(!g.recipes.some((t) => t.platform === c.platform));
+    }
+});

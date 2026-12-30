@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm preview
 ```
 
-Open `dist/index.html` in Firefox or another browser. This preview runs directly from disk. Open **Demo catalog**, choose VanaCore, select Satchel, add a demo location and install 1.1.0. Switch to 1.2.0 and install again, then roll back. Create a profile and save the package. Reload to reset. The browser simulates these actions in memory.
+Open `dist/index.html` in Firefox or another browser. This preview runs directly from disk. Open **Install demo**, choose VanaCore, select Satchel, add a demo location and install 1.1.0. Switch to 1.2.0 and install again, then roll back. Create a profile and save the package. Reload to reset. The browser simulates these actions in memory.
 
 ## Server approvals
 
@@ -49,3 +49,13 @@ gh run download RUN_ID -n VanaAtlas-win-x64 -D out/windows
 ```
 
 The Windows x64 job runs type checks and tests, packages Electron, starts the executable in an isolated profile and captures server approvals and checks for the desktop demo catalog. Artifacts expire after seven days. Pull requests upload only the screenshot. For manual and main builds, extract the entire unsigned development build on Windows and run VanaAtlas.exe with its supporting files alongside it. No game installation is needed for the smoke test.
+
+## Package review
+
+**Addon catalog** shows real names, per-platform repository leads and trial results. **Needs review** includes mixed cases where another platform has a tested layout. **Server link** records a published URL, without validating its contents. The [review queue](docs/package-review.md) lists unresolved names, candidate forks and tested mappings. Run `node scripts/review-report.mjs` to regenerate it.
+
+**Install demo** stays separate because it writes synthetic files. The reviewed archives are metadata only and do not feed the live installer. A verified layout does not establish in-game functionality, script safety or approval for an exact release.
+
+To repeat real ZIP trials use `pnpm verify:recipes out/archives` or `gh workflow run windows.yml -f verify_recipes=true`. The optional check downloads each pinned ZIP once, verifies SHA-256, installs into temporary directories, checks file hashes, edits configuration fixtures, reinstalls and uninstalls. It never executes the downloaded code. Local archives are reused by hash. Ordinary CI uses offline tests to avoid redundant downloads.
+
+The first batch uses Windower’s live branch pinned to a commit and Ashita’s main commit because the checked release had no attached ZIP. Dedicated projects use release assets where available. Review exact build variants, external libraries, licenses and config flags before promotion.

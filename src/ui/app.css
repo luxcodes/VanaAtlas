@@ -334,3 +334,21 @@ dd {
     display: none;
   }
 }
+.review details {
+  margin-top: 12px;
+}
+.review summary {
+  cursor: pointer;
+  color: #f4ce93;
+}
+.review aside > .notice {
+  margin-top: 16px;
+}
+@media (max-width: 1240px) {
+  header span {
+    display: none;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+}
