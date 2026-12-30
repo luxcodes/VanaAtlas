@@ -19,7 +19,7 @@ Run `pnpm start` on Windows. The first launch may download Electron. With no con
 
 For a development catalog, set `VANAATLAS_CATALOG_URL` to a trusted HTTPS endpoint returning [schema 1](src/core/catalog.ts) before launch. The desktop app uses a separate SQLite database for this mode. Choose an existing test directory named `addons` or `plugins` for each location. Use disposable folders until Windows and in-game validation are complete. Catalog metadata controls downloads and file mappings. Review the source before installing any code.
 
-The four server names are provisional and sample approvals are Unlisted. Server selection changes policy context and saved locations. Profiles are local. Hosted publication, Discord submissions, owner review endpoints, scheduled GitHub polling, verified real listings and a packaged Windows release are still pending.
+Retail, Horizon XI, Phoenix XI and Unbound XI default to Unlisted until policy sources are verified. Server selection changes policy context and saved locations. Profiles are local. Hosted publication, Discord submissions, owner review endpoints, scheduled GitHub polling, verified real listings and a packaged Windows release are still pending.
 
 ## Verify changes
 

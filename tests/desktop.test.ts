@@ -1,3 +1,5 @@
+import { DatabaseSync } from "node:sqlite";
+import { servers, listings } from "../src/core/catalog.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { tmpdir } from "node:os";
@@ -19,7 +21,7 @@ test("SQLite demo persists profiles, denies plugin installation and rolls back o
   const c = {
     action: "setup",
     runtime: "VanaCore",
-    server: "Phoenix",
+    server: "Phoenix XI",
   } as const;
   const {
     setups: [{ id: setup, folder }],
@@ -113,4 +115,62 @@ test("HTTPS catalog, conditional refresh and pinned commit download survive offl
   assert.match(cached.notice, /failed/);
   assert.deepEqual(cached.catalog, catalog);
   await assert.rejects(request("http://example.org", 1024), /HTTPS/);
+});
+
+test("legacy server names preserve saved locations and cached server policies", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "va-"));
+  const url = "https://example.org/catalog.json";
+  openStore(dir, dialogs, url).close();
+  const db = new DatabaseSync(join(dir, "atlas.sqlite"));
+  const save = db.prepare("INSERT INTO settings VALUES(?,?)");
+  const catalog = sample();
+  const policy = {
+    server: "HorizonXI",
+    status: "Approved",
+    source: "https://example.org/policy",
+    verified: "2026-01-01T00:00:00Z",
+  };
+  const addons = catalog.addons.map((a) => ({ ...a, policies: [policy] }));
+  save.run(
+    "cache",
+    JSON.stringify({ catalog: { ...catalog, addons }, checked: "", url }),
+  );
+  save.run(
+    "setups",
+    JSON.stringify([
+      {
+        id: "old",
+        runtime: "Windower",
+        server: "Phoenix",
+        folder: "C:\\addons",
+        kind: "addon",
+      },
+    ]),
+  );
+  db.close();
+  const store = openStore(dir, dialogs, url);
+  t.after(() => {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  });
+  t.mock.method(globalThis, "fetch", async () => {
+    throw Error("offline");
+  });
+  const state = await store.run({ action: "refresh" });
+  assert.deepEqual(servers, [
+    "Retail",
+    "Horizon XI",
+    "Phoenix XI",
+    "Unbound XI",
+  ]);
+  assert.equal(state.setups[0].server, "Phoenix XI");
+  assert.equal(state.setups[0].id, "old");
+  assert.equal(
+    listings(state.catalog, "Windower", "Horizon XI")[0].policy.status,
+    "Approved",
+  );
+  assert.equal(
+    listings(state.catalog, "Windower", "Phoenix XI")[0].policy.status,
+    "Unlisted",
+  );
 });

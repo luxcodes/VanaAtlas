@@ -10,7 +10,7 @@
 
 See [catalog.ts](../src/core/catalog.ts) for field names and validation. An addon owns shared metadata, packages and at most one policy per server. A package has one origin, an explicit runtime list, a kind, a repository-relative identity path and newest-first snapshots. VanaCore sees only packages declaring VanaCore support, across all origins. No compatibility inference from origin.
 
-Retail, HorizonXI, Phoenix and Unbound XI are provisional. Missing evidence means Unlisted. Require a source and verification date for other states. Conditional policies carry the published restriction as text visible with every version. A new release never changes policy. Initial tags are Interface, Combat, Inventory, Maps, Chat and Utility.
+The supported servers are Retail, Horizon XI, Phoenix XI and Unbound XI. Missing evidence means Unlisted. Require a source and verification date for other states. Conditional policies carry the published restriction as text visible with every version. A new release never changes policy. Initial tags are Interface, Combat, Inventory, Maps, Chat and Utility.
 
 The worker should select the newest non-draft, non-prerelease GitHub release with the reviewed ZIP asset, recording its ID and exact tag. Never guess an asset or treat a bare tag as a release. With no suitable release, resolve main to a full commit SHA and pin its archive URL. Keep prior immutable references, notes, hashes and per-snapshot recipes. Flag changed bytes under an existing reference for review.
 

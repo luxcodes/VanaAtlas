@@ -124,7 +124,7 @@ test("origin, compatibility and policy are independent", async () => {
       },
     ],
   });
-  assert.equal(listings(c, "VanaCore", "Phoenix").length, 3);
+  assert.equal(listings(c, "VanaCore", "Phoenix XI").length, 3);
   assert.equal(listings(c, "Windower", "Retail").length, 1);
   assert.equal(listings(c, "Ashita v4", "Retail")[0].policy.status, "Unlisted");
 });

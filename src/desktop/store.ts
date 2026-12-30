@@ -6,6 +6,7 @@ import yazl from "yazl";
 import {
   kind,
   runtime,
+  catalogSchema,
   server,
   listings,
   reference,
@@ -56,9 +57,17 @@ export function openStore(base: string, dialogs: Dialogs, url?: string) {
     );
   }
   const profiles = () => get<Profile[]>("profiles", []);
-  const setups = () => get<Setup[]>("setups", []);
+  const setups = () =>
+    get<Setup[]>("setups", []).map((setup) => ({
+      ...setup,
+      server: server.parse(setup.server),
+    }));
   let cache = get<Cache | undefined>("cache", undefined);
   if (cache?.url !== url) cache = undefined;
+  if (cache) {
+    const parsed = catalogSchema.safeParse(cache.catalog);
+    cache = parsed.success ? { ...cache, catalog: parsed.data } : undefined;
+  }
   let notice = url
     ? ""
     : "Desktop demo · Generated text files only. Locations are isolated under app data.";

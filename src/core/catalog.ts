@@ -2,8 +2,8 @@ import { z } from "zod";
 export const runtimes = ["Windower", "Ashita v4", "VanaCore"] as const;
 export const servers = [
   "Retail",
-  "HorizonXI",
-  "Phoenix",
+  "Horizon XI",
+  "Phoenix XI",
   "Unbound XI",
 ] as const;
 export const tags = [
@@ -15,7 +15,12 @@ export const tags = [
   "Utility",
 ] as const;
 export const runtime = z.enum(runtimes),
-  server = z.enum(servers),
+  server = z.preprocess((value) => {
+    // Accept names from older schema 1 catalogs and saved locations.
+    if (value === "HorizonXI") return "Horizon XI";
+    if (value === "Phoenix") return "Phoenix XI";
+    return value;
+  }, z.enum(servers)),
   kind = z.enum(["addon", "plugin"]);
 export type Runtime = z.infer<typeof runtime>;
 export type Server = z.infer<typeof server>;
