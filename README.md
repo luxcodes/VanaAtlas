@@ -1,6 +1,6 @@
 # VanaAtlas
 
-Windows-first FFXI addon and plugin manager for Windower, Ashita v4 and VanaCore. This is a development slice with generated examples. See the [architecture and catalog contract](docs/architecture.md).
+Windows-first FFXI addon and plugin manager for Windower, Ashita v4 and VanaCore. The server directory uses published policy lists. The installation demo uses generated examples. See the [architecture and catalog contract](docs/architecture.md).
 
 ## Try the catalog
 
@@ -11,7 +11,13 @@ pnpm install --frozen-lockfile
 pnpm preview
 ```
 
-Open `dist/index.html` in Firefox or another browser. This preview runs directly from disk. Choose VanaCore, select Satchel, add a demo location and install 1.1.0. Switch to 1.2.0 and install again, then roll back. Create a profile and save the package. Reload to reset. The browser simulates these actions in memory.
+Open `dist/index.html` in Firefox or another browser. This preview runs directly from disk. Open **Demo catalog**, choose VanaCore, select Satchel, add a demo location and install 1.1.0. Switch to 1.2.0 and install again, then roll back. Create a profile and save the package. Reload to reset. The browser simulates these actions in memory.
+
+## Server approvals
+
+Search the bundled [Horizon XI](https://horizonxi.com/addons), [Phoenix XI](https://phoenix-xi.com/approved-addons) and [Unbound XI](https://wiki.unboundxi.net/wiki/Approved_Add-ons) lists, including [Unbound launcher entries](https://wiki.unboundxi.net/wiki/Add-ons_and_Plugins). The default filter includes conditional approvals. Select a name to see all published variants and restrictions across the three servers. Platform filters narrow the name list, while details show all platforms for comparison.
+
+The snapshot date appears above the list. Check the linked rules before use. Refresh in the installation catalog does not update this bundled directory. Names and repository links alone cannot establish which releases or forks are allowed. This directory does not download or install packages.
 
 ## Windows desktop
 
@@ -19,7 +25,7 @@ Run `pnpm start` on Windows. The first launch may download Electron. With no con
 
 For a development catalog, set `VANAATLAS_CATALOG_URL` to a trusted HTTPS endpoint returning [schema 1](src/core/catalog.ts) before launch. The desktop app uses a separate SQLite database for this mode. Choose an existing test directory named `addons` or `plugins` for each location. Use disposable folders until Windows and in-game validation are complete. Catalog metadata controls downloads and file mappings. Review the source before installing any code.
 
-Retail, Horizon XI, Phoenix XI and Unbound XI default to Unlisted until policy sources are verified. Server selection changes policy context and saved locations. Profiles are local. Hosted publication, Discord submissions, owner review endpoints, scheduled GitHub polling, verified real listings and a packaged Windows release are still pending.
+The installer keeps package approvals Unlisted until a reviewed listing is matched to an exact package. Server selection changes policy context and saved locations. Profiles are local. Hosted publication, Discord submissions, owner review endpoints, scheduled GitHub polling, verified real listings and a packaged Windows release are still pending.
 
 ## Verify changes
 
@@ -42,4 +48,4 @@ gh run download RUN_ID -n Windows-preview -D out/preview
 gh run download RUN_ID -n VanaAtlas-win-x64 -D out/windows
 ```
 
-The Windows x64 job runs type checks and tests, packages Electron, starts the executable in an isolated profile and checks for the desktop demo catalog before capturing a screenshot. Artifacts expire after seven days. Pull requests upload only the screenshot. For manual and main builds, extract the entire unsigned development build on Windows and run VanaAtlas.exe with its supporting files alongside it. No game installation is needed for the smoke test.
+The Windows x64 job runs type checks and tests, packages Electron, starts the executable in an isolated profile and captures server approvals and checks for the desktop demo catalog. Artifacts expire after seven days. Pull requests upload only the screenshot. For manual and main builds, extract the entire unsigned development build on Windows and run VanaAtlas.exe with its supporting files alongside it. No game installation is needed for the smoke test.

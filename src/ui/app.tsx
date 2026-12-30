@@ -12,6 +12,7 @@ import {
 import type { State, Command, Bridge } from "../core/client.ts";
 import { preview, state } from "./preview.ts";
 import "./app.css";
+import { Policies } from "./policies.tsx";
 const call = (window as Window & { atlas?: Bridge }).atlas ?? preview;
 function Mark({ n = 0 }: { n?: number }) {
   const designs = [
@@ -30,6 +31,7 @@ function Mark({ n = 0 }: { n?: number }) {
   );
 }
 function App() {
+  const [policies, showPolicies] = useState(true);
   const [s, set] = useState<State | undefined>(
       call === preview ? state : undefined,
     ),
@@ -120,308 +122,329 @@ function App() {
         <Mark />
         <strong>VanaAtlas</strong>
         <span>FFXI ADDON MANAGER</span>
-        <small>
-          {s.checked
-            ? "Checked " + new Date(s.checked).toLocaleTimeString()
-            : "Offline"}
-        </small>
-        {refresh}
-      </header>
-      <main>
-        {s.notice && <div className="notice">{s.notice}</div>}
-        {error && <div role="alert">{error}</div>}
-        <div className="heading">
-          <h1>Catalog</h1>
-          <nav>
-            {runtimes.map((x) => (
-              <button
-                key={x}
-                aria-pressed={x === r}
-                onClick={() => {
-                  runtime(x);
-                  clear();
-                }}
-              >
-                {x}
-              </button>
-            ))}
-          </nav>
-          <select
-            aria-label="Server"
-            value={sv}
-            onChange={(e) => {
-              server(e.target.value as Server);
-              clear();
-            }}
+        <nav aria-label="View">
+          <button aria-pressed={policies} onClick={() => showPolicies(true)}>
+            Server approvals
+          </button>
+          <button
+            id="open-catalog"
+            aria-pressed={!policies}
+            onClick={() => showPolicies(false)}
           >
-            {servers.map((x) => (
-              <option key={x}>{x}</option>
-            ))}
-          </select>
-        </div>
-        <section>
-          <article>
-            <div className="line">
-              <input
-                type="search"
-                placeholder="Search catalog"
-                value={q}
-                onChange={(e) => {
-                  search(e.target.value);
-                  reset();
-                }}
-              />
-              <select
-                aria-label="Tag"
-                value={tag}
-                onChange={(e) => {
-                  filter(e.target.value);
-                  reset();
-                }}
-              >
-                <option value="">All tags</option>
-                {tags.map((t) => (
-                  <option key={t}>{t}</option>
-                ))}
-              </select>
-            </div>
-            <div className="line">
-              <select
-                aria-label="Profile"
-                value={pid}
-                onChange={(e) => {
-                  profile(e.target.value);
-                  only(false);
-                  location(
-                    profiles.find((p) => p.id === e.target.value)?.setup ?? "",
-                  );
-                }}
-              >
-                <option value="">Local profiles</option>
-                {profiles.map((x) => (
-                  <option key={x.id} value={x.id}>
-                    {x.name} ({x.members.length})
-                  </option>
-                ))}
-              </select>
-              <button
-                disabled={!active}
-                aria-pressed={saved}
-                onClick={() => {
-                  only(!saved);
-                  reset();
-                }}
-              >
-                Saved only
-              </button>
-            </div>
-            <h4>{rows.length} PACKAGES</h4>
-            {rows.map(({ a, p }) => (
-              <button
-                key={p.id}
-                className="item"
-                aria-pressed={row.p === p}
-                onClick={() => {
-                  select(p.id);
-                  version(0);
-                }}
-              >
-                <i>
-                  <Mark n={s.catalog.addons.indexOf(a)} />
-                </i>
-                <div>
-                  <b>{a.name}</b>
-                  <small>
-                    {p.origin === "VanaCore" ? "VanaCore-native" : p.origin}{" "}
-                    {p.kind}
-                  </small>
-                </div>
-                <small>{p.versions[0].version}</small>
-              </button>
-            ))}
-            {!rows.length && <p>No matches. Try another filter.</p>}
-          </article>
-          {row && (
-            <aside>
-              <div className="line">
-                <i>
-                  <Mark n={s.catalog.addons.indexOf(row.a)} />
-                </i>
-                <div>
-                  <h2>{row.a.name}</h2>
-                  <small>
-                    {row.p.origin} ·{" "}
-                    {row.p.kind === "plugin" ? "Native plugin" : "Lua addon"} ·{" "}
-                    {row.a.author}
-                  </small>
-                </div>
-              </div>
-              <p>{row.a.summary}</p>
-              {row.a.tags.map((t) => (
-                <span key={t}>{t}</span>
+            {s.demo ? "Demo catalog" : "Catalog"}
+          </button>
+        </nav>
+        {!policies && (
+          <>
+            <small>
+              {s.checked
+                ? "Checked " + new Date(s.checked).toLocaleTimeString()
+                : "Offline"}
+            </small>
+            {refresh}
+          </>
+        )}
+      </header>
+      {policies ? (
+        <Policies />
+      ) : (
+        <main>
+          {s.notice && <div className="notice">{s.notice}</div>}
+          {error && <div role="alert">{error}</div>}
+          <div className="heading">
+            <h1>Catalog</h1>
+            <nav>
+              {runtimes.map((x) => (
+                <button
+                  key={x}
+                  aria-pressed={x === r}
+                  onClick={() => {
+                    runtime(x);
+                    clear();
+                  }}
+                >
+                  {x}
+                </button>
               ))}
-              <dl>
-                <dt>Source</dt>
-                <dd>
-                  {s.demo ? (
-                    "Generated sample"
-                  ) : (
-                    <a href={row.a.repo} target="_blank" rel="noreferrer">
-                      {row.a.repo.slice(19)}
-                    </a>
-                  )}
-                </dd>
-                <dt>License</dt>
-                <dd>{row.a.license ?? "Unknown"}</dd>
-                <dt>{sv} policy</dt>
-                <dd>
-                  {row.policy.status}{" "}
-                  {row.policy.source && (
-                    <a
-                      target="_blank"
-                      rel="noreferrer"
-                      href={row.policy.source}
-                    >
-                      Policy
-                    </a>
-                  )}{" "}
-                  {row.policy.condition}
-                </dd>
-                <dt>Installed</dt>
-                <dd>
-                  {installed?.version.version ?? "Not installed"}{" "}
-                  {installed &&
-                    reference(installed.version) !==
-                      reference(row.p.versions[0]) &&
-                    " · Update available"}
-                </dd>
-              </dl>
-              <h4>INSTALLATION</h4>
+            </nav>
+            <select
+              aria-label="Server"
+              value={sv}
+              onChange={(e) => {
+                server(e.target.value as Server);
+                clear();
+              }}
+            >
+              {servers.map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+          </div>
+          <section>
+            <article>
+              <div className="line">
+                <input
+                  type="search"
+                  placeholder="Search catalog"
+                  value={q}
+                  onChange={(e) => {
+                    search(e.target.value);
+                    reset();
+                  }}
+                />
+                <select
+                  aria-label="Tag"
+                  value={tag}
+                  onChange={(e) => {
+                    filter(e.target.value);
+                    reset();
+                  }}
+                >
+                  <option value="">All tags</option>
+                  {tags.map((t) => (
+                    <option key={t}>{t}</option>
+                  ))}
+                </select>
+              </div>
               <div className="line">
                 <select
-                  aria-label="Version"
-                  value={row.p.versions.indexOf(v)}
-                  onChange={(e) => version(+e.target.value)}
+                  aria-label="Profile"
+                  value={pid}
+                  onChange={(e) => {
+                    profile(e.target.value);
+                    only(false);
+                    location(
+                      profiles.find((p) => p.id === e.target.value)?.setup ??
+                        "",
+                    );
+                  }}
                 >
-                  {row.p.versions.map((x, i) => (
-                    <option key={i} value={i}>
-                      {x.version}
-                      {i === 0 ? " · Latest" : ""}
+                  <option value="">Local profiles</option>
+                  {profiles.map((x) => (
+                    <option key={x.id} value={x.id}>
+                      {x.name} ({x.members.length})
                     </option>
                   ))}
                 </select>
-                <small>{reference(v)}</small>
-                {v.notes && (
-                  <a target="_blank" rel="noreferrer" href={v.notes}>
-                    Release notes
-                  </a>
-                )}
+                <button
+                  disabled={!active}
+                  aria-pressed={saved}
+                  onClick={() => {
+                    only(!saved);
+                    reset();
+                  }}
+                >
+                  Saved only
+                </button>
               </div>
-              <div className="line">
-                {setup && (
+              <h4>{rows.length} PACKAGES</h4>
+              {rows.map(({ a, p }) => (
+                <button
+                  key={p.id}
+                  className="item"
+                  aria-pressed={row.p === p}
+                  onClick={() => {
+                    select(p.id);
+                    version(0);
+                  }}
+                >
+                  <i>
+                    <Mark n={s.catalog.addons.indexOf(a)} />
+                  </i>
+                  <div>
+                    <b>{a.name}</b>
+                    <small>
+                      {p.origin === "VanaCore" ? "VanaCore-native" : p.origin}{" "}
+                      {p.kind}
+                    </small>
+                  </div>
+                  <small>{p.versions[0].version}</small>
+                </button>
+              ))}
+              {!rows.length && <p>No matches. Try another filter.</p>}
+            </article>
+            {row && (
+              <aside>
+                <div className="line">
+                  <i>
+                    <Mark n={s.catalog.addons.indexOf(row.a)} />
+                  </i>
+                  <div>
+                    <h2>{row.a.name}</h2>
+                    <small>
+                      {row.p.origin} ·{" "}
+                      {row.p.kind === "plugin" ? "Native plugin" : "Lua addon"}{" "}
+                      · {row.a.author}
+                    </small>
+                  </div>
+                </div>
+                <p>{row.a.summary}</p>
+                {row.a.tags.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+                <dl>
+                  <dt>Source</dt>
+                  <dd>
+                    {s.demo ? (
+                      "Generated sample"
+                    ) : (
+                      <a href={row.a.repo} target="_blank" rel="noreferrer">
+                        {row.a.repo.slice(19)}
+                      </a>
+                    )}
+                  </dd>
+                  <dt>License</dt>
+                  <dd>{row.a.license ?? "Unknown"}</dd>
+                  <dt>{sv} policy</dt>
+                  <dd>
+                    {row.policy.status}{" "}
+                    {row.policy.source && (
+                      <a
+                        target="_blank"
+                        rel="noreferrer"
+                        href={row.policy.source}
+                      >
+                        Policy
+                      </a>
+                    )}{" "}
+                    {row.policy.condition}
+                  </dd>
+                  <dt>Installed</dt>
+                  <dd>
+                    {installed?.version.version ?? "Not installed"}{" "}
+                    {installed &&
+                      reference(installed.version) !==
+                        reference(row.p.versions[0]) &&
+                      " · Update available"}
+                  </dd>
+                </dl>
+                <h4>INSTALLATION</h4>
+                <div className="line">
                   <select
-                    aria-label="Location"
-                    value={setup.id}
-                    onChange={(e) => location(e.target.value)}
+                    aria-label="Version"
+                    value={row.p.versions.indexOf(v)}
+                    onChange={(e) => version(+e.target.value)}
                   >
-                    {options.map((o) => (
-                      <option key={o.id} value={o.id}>
-                        {o.folder}
+                    {row.p.versions.map((x, i) => (
+                      <option key={i} value={i}>
+                        {x.version}
+                        {i === 0 ? " · Latest" : ""}
                       </option>
                     ))}
                   </select>
-                )}
-                <button
-                  disabled={busy}
-                  onClick={() =>
-                    run({
-                      action: "setup",
-                      server: sv,
-                      runtime: r,
-                      kind: row.p.kind,
-                    })
-                  }
-                >
-                  +{" "}
-                  {s.demo
-                    ? "Add demo location"
-                    : "Choose " + row.p.kind + "s folder"}
-                </button>
-              </div>
-              {row.p.kind === "plugin" && (
-                <p>Native plugins can execute code on your computer.</p>
-              )}
-              <div className="line">
-                <button
-                  className="primary"
-                  disabled={
-                    busy ||
-                    !setup ||
-                    (installed &&
-                      (s.demo || installed.version.sha256 === v.sha256) &&
-                      reference(installed.version) === reference(v))
-                  }
-                  onClick={() => action("install")}
-                >
-                  {installed ? "Install selected version" : "Install"}
-                </button>
-                {installed?.previous && (
-                  <button disabled={busy} onClick={() => action("rollback")}>
-                    Roll back to {installed.previous.version}
-                  </button>
-                )}
-                {installed && (
-                  <button disabled={busy} onClick={() => action("uninstall")}>
-                    Uninstall
-                  </button>
-                )}
-              </div>
-              {setup && (
-                <>
-                  <h4>LOCAL PROFILE</h4>
-                  {active?.setup === setup.id && (
-                    <button
-                      disabled={busy}
-                      onClick={() =>
-                        run({
-                          action: "toggle",
-                          profile: active.id,
-                          pkg: row.p.id,
-                        })
-                      }
+                  <small>{reference(v)}</small>
+                  {v.notes && (
+                    <a target="_blank" rel="noreferrer" href={v.notes}>
+                      Release notes
+                    </a>
+                  )}
+                </div>
+                <div className="line">
+                  {setup && (
+                    <select
+                      aria-label="Location"
+                      value={setup.id}
+                      onChange={(e) => location(e.target.value)}
                     >
-                      {active.members.includes(row.p.id)
-                        ? "Remove from "
-                        : "Save to "}
-                      {active.name}
+                      {options.map((o) => (
+                        <option key={o.id} value={o.id}>
+                          {o.folder}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                  <button
+                    disabled={busy}
+                    onClick={() =>
+                      run({
+                        action: "setup",
+                        server: sv,
+                        runtime: r,
+                        kind: row.p.kind,
+                      })
+                    }
+                  >
+                    +{" "}
+                    {s.demo
+                      ? "Add demo location"
+                      : "Choose " + row.p.kind + "s folder"}
+                  </button>
+                </div>
+                {row.p.kind === "plugin" && (
+                  <p>Native plugins can execute code on your computer.</p>
+                )}
+                <div className="line">
+                  <button
+                    className="primary"
+                    disabled={
+                      busy ||
+                      !setup ||
+                      (installed &&
+                        (s.demo || installed.version.sha256 === v.sha256) &&
+                        reference(installed.version) === reference(v))
+                    }
+                    onClick={() => action("install")}
+                  >
+                    {installed ? "Install selected version" : "Install"}
+                  </button>
+                  {installed?.previous && (
+                    <button disabled={busy} onClick={() => action("rollback")}>
+                      Roll back to {installed.previous.version}
                     </button>
                   )}
-                  <form
-                    className="line"
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      run({
-                        action: "profile",
-                        setup: setup.id,
-                        name: name.trim(),
-                      });
-                    }}
-                  >
-                    <input
-                      placeholder="New profile name"
-                      value={name}
-                      onChange={(e) => rename(e.target.value)}
-                    />
-                    <button disabled={busy || !name.trim()}>
-                      Create profile
+                  {installed && (
+                    <button disabled={busy} onClick={() => action("uninstall")}>
+                      Uninstall
                     </button>
-                  </form>
-                </>
-              )}
-            </aside>
-          )}
-        </section>
-      </main>
+                  )}
+                </div>
+                {setup && (
+                  <>
+                    <h4>LOCAL PROFILE</h4>
+                    {active?.setup === setup.id && (
+                      <button
+                        disabled={busy}
+                        onClick={() =>
+                          run({
+                            action: "toggle",
+                            profile: active.id,
+                            pkg: row.p.id,
+                          })
+                        }
+                      >
+                        {active.members.includes(row.p.id)
+                          ? "Remove from "
+                          : "Save to "}
+                        {active.name}
+                      </button>
+                    )}
+                    <form
+                      className="line"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        run({
+                          action: "profile",
+                          setup: setup.id,
+                          name: name.trim(),
+                        });
+                      }}
+                    >
+                      <input
+                        placeholder="New profile name"
+                        value={name}
+                        onChange={(e) => rename(e.target.value)}
+                      />
+                      <button disabled={busy || !name.trim()}>
+                        Create profile
+                      </button>
+                    </form>
+                  </>
+                )}
+              </aside>
+            )}
+          </section>
+        </main>
+      )}
     </>
   );
 }

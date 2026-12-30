@@ -8,9 +8,8 @@ export async function smoke(win: BrowserWindow) {
   for (let attempt = 0; attempt < 80; attempt++) {
     const ready = await win.webContents.executeJavaScript(`
  typeof window.atlas === 'function' &&
- document.body.innerText.includes('Desktop demo') &&
- document.body.innerText.includes('Wayfinder') &&
- document.querySelectorAll('button.item').length === 7
+ document.querySelectorAll('.policies button.item').length > 250 &&
+ document.body.innerText.includes('Horizon XI')
  `);
     if (ready) {
       await delay(300);
@@ -20,6 +19,16 @@ export async function smoke(win: BrowserWindow) {
         join(app.getPath("userData"), "catalog.png"),
         image.toPNG(),
       );
+      await win.webContents.executeJavaScript(
+        "document.querySelector('#open-catalog').click()",
+      );
+      await delay(300);
+      const demo = await win.webContents.executeJavaScript(`
+        document.body.innerText.includes('Desktop demo') &&
+        document.body.innerText.includes('Wayfinder') &&
+        document.querySelectorAll('button.item').length === 7
+      `);
+      if (!demo) throw Error("Desktop demo failed to render");
       return;
     }
     await delay(250);

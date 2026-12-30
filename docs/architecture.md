@@ -23,3 +23,15 @@ Normalize GitHub owner/repo and package path for duplicate checks. Flag matching
 Adapter.validate checks a selected content folder and write access. Adapter.plan maps exact ZIP root/from to destination/to, allowing renames and explicit config flags. Addons require a dedicated folder. Plugins can target the plugins root. All three adapters share Windows rules until runtime-specific differences are verified. Release-specific layouts are data. Use separate package records if targets differ.
 
 Verify SHA-256 before extraction. Stage selected files on the target volume, refuse collisions or changed managed code, retain configs, and restore moved files if replacement or persistence fails. SQLite stores current and previous archives per installation. Rollback uses the previous archive offline. Uninstall removes managed code only. This is exception recovery, not crash recovery. Before release add a durable recovery journal and validate junction handling and real layouts on Windows.
+
+## Server policy snapshots
+
+The independent directory in src/policies stores the original platform scope, source, check date, referenced URLs, and summaries of published restrictions. The Phoenix Both label expands to Ashita and Windower. Standalone tools are reference-only. A name can have conflicting platform rules or point to multiple repositories. Group case-insensitively for display and apply Horizon’s explicit ConsolidatedUI rename on Horizon only. Keep each underlying record. A missing match is Unlisted, with the server’s default rule shown separately.
+
+To refresh, save the public Horizon addon page bundle, Phoenix approved-addons route bundle, Unbound approved table HTML and its launcher page HTML. Run the following with Python and Beautiful Soup 4, substituting the actual verification date.
+
+```sh
+python scripts/import-policies.py horizon.js phoenix.js unbound.html launcher.html YYYY-MM-DD
+```
+
+Review the current source notes, restrictions and global rules manually before accepting changes. The importer uses curated summaries and expected counts. Update these and the regression tests when lists change. Do not execute downloaded bundles or commit them. Promote listings to installable catalog packages only after checking repository paths, forks, supported runtimes, package types, pinned archives, hashes and install mappings.
