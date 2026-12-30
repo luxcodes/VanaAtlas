@@ -10,6 +10,7 @@ import {
   server,
   listings,
   reference,
+  needsNativeConfirmation,
   type Snapshot,
 } from "../core/catalog.ts";
 import { sample } from "../core/sample.ts";
@@ -185,11 +186,15 @@ export function openStore(base: string, dialogs: Dialogs, url?: string) {
           : row.p.versions[z.number().int().nonnegative().parse(c.index)];
         if (!v) throw Error("Version unavailable");
         if (
-          row.p.kind === "plugin" &&
+          needsNativeConfirmation(row.p.kind, v) &&
           !(await dialogs.confirm(
             [
               row.a.name,
               reference(v),
+              ...v.recipe.files
+                .filter((f) => /\.dll$/i.test(f.to))
+                .map((f) => f.to),
+              ...(v.recipe.dependencies?.nativeLoads ?? []),
               url ? v.url : "Generated text fixture",
               folder,
             ].join("\n"),

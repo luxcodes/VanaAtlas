@@ -35,9 +35,9 @@ else
               await dialog.showMessageBox(win, {
                 type: "warning",
                 message:
-                  "Native plugins can execute code. Listing review does not guarantee safety.",
+                  "This package uses native code. Listing review does not guarantee safety.",
                 detail,
-                buttons: ["Cancel", "Install plugin"],
+                buttons: ["Cancel", "Install package"],
                 defaultId: 0,
                 cancelId: 0,
               })

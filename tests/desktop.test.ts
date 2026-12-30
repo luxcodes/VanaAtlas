@@ -174,3 +174,58 @@ test("legacy server names preserve saved locations and cached server policies", 
     "Unlisted",
   );
 });
+
+test("declining an addon DLL prevents the archive download", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "native-"));
+  const folder = join(dir, "addons");
+  mkdirSync(folder);
+  const catalog = sample(),
+    pkg = catalog.addons[0].packages[0];
+  const recipe = pkg.versions[0].recipe;
+  recipe.entryPoint = "demo.lua";
+  recipe.files = [
+    { from: "demo.lua", to: "demo.lua" },
+    { from: "helper.dll", to: "helper.dll" },
+  ];
+  recipe.dependencies = { nativeFiles: ["helper.dll"] };
+  let requests = 0,
+    questions = 0;
+  const store = openStore(
+    dir,
+    {
+      choose: async () => folder,
+      confirm: async (message) => {
+        questions++;
+        assert.match(message, /helper\.dll/);
+        return false;
+      },
+    },
+    "https://example.org/list",
+  );
+  t.after(() => {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  });
+  t.mock.method(globalThis, "fetch", async () => {
+    requests++;
+    return Response.json(catalog);
+  });
+  await store.run({ action: "refresh" });
+  const {
+    setups: [setup],
+  } = await store.run({
+    action: "setup",
+    kind: "addon",
+    runtime: "VanaCore",
+    server: "Retail",
+  });
+  const after = await store.run({
+    action: "install",
+    pkg: pkg.id,
+    setup: setup.id,
+    index: 0,
+  });
+  assert.equal(questions, 1);
+  assert.equal(requests, 1);
+  assert.equal(after.installs.length, 0);
+});

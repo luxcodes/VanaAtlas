@@ -28,7 +28,7 @@ try {
     assert.equal(hash(bytes), digest, url);
     if (!existsSync(path)) writeFileSync(path, bytes, { flag: "wx" });
     for (const { addon, pkg, version } of items) {
-      const folder = join(root, pkg.id, "addons");
+      const folder = join(root, pkg.id, pkg.kind + "s");
       mkdirSync(folder, { recursive: true });
       let manifest;
       const save = (m) => {
@@ -40,14 +40,16 @@ try {
       const files = manifest.files;
       const unrelated = join(
         folder,
-        version.recipe.destination,
+        version.recipe.destination ?? "",
         "atlas-local-test.txt",
       );
       writeFileSync(unrelated, "untouched", { flag: "wx" });
       assert.deepEqual(
         files.map((f) => f.path).sort(),
         version.recipe.files
-          .map((f) => version.recipe.destination + "/" + f.to)
+          .map((f) =>
+            [version.recipe.destination, f.to].filter(Boolean).join("/"),
+          )
           .sort(),
       );
       for (const f of files) {

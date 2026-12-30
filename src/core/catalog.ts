@@ -42,7 +42,22 @@ export const safePath = z
         ),
     "Unsafe Windows path",
   );
+const names = z.array(z.string().min(1).max(256)).optional();
+export const dependencies = z
+  .object({
+    bundled: names,
+    runtime: names,
+    unresolved: names,
+    nativeFiles: z.array(safePath).optional(),
+    nativeLoads: names,
+    imports: names,
+    dynamic: names,
+  })
+  .strict();
+export type Dependencies = z.infer<typeof dependencies>;
 const recipe = z.object({
+  entryPoint: safePath.optional(),
+  dependencies: dependencies.optional(),
   root: safePath.optional(),
   destination: safePath.optional(),
   files: z
@@ -74,6 +89,14 @@ const snapshot = z.object({
   recipe,
 });
 export type Snapshot = z.infer<typeof snapshot>;
+export function needsNativeConfirmation(type: Kind, v: Snapshot) {
+  const { files, dependencies: d } = v.recipe;
+  return (
+    type === "plugin" ||
+    files.some((f) => /\.dll$/i.test(f.to)) ||
+    !!(d?.nativeLoads?.length || d?.nativeFiles?.length)
+  );
+}
 export const reference = (s: Snapshot) =>
   s.ref.type === "commit" ? s.ref.sha : s.ref.tag + " #" + s.ref.releaseId;
 const pkg = z.object({

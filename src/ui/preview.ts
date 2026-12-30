@@ -1,3 +1,4 @@
+import { needsNativeConfirmation } from "../core/catalog.ts";
 import { sample } from "../core/sample.ts";
 import type { Bridge, State } from "../core/client.ts";
 export const state: State = {
@@ -41,10 +42,11 @@ export const preview: Bridge = async (c) => {
         .find((p) => p.id === c.pkg)!;
       if (
         c.action !== "uninstall" &&
-        pkg.kind === "plugin" &&
-        !confirm(
-          "Simulate installing a native plugin? Real plugins can execute code.",
-        )
+        needsNativeConfirmation(
+          pkg.kind,
+          c.action === "rollback" ? old!.previous! : pkg.versions[c.index],
+        ) &&
+        !confirm("Simulate installing a package with native code?")
       )
         break;
       state.installs = state.installs.filter((i) => i !== old);

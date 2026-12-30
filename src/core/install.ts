@@ -54,6 +54,22 @@ function windows(runtime: Runtime): Adapter {
       const { root, destination, files } = v.recipe;
       if (pkg.kind === "addon" && (!destination || destination.includes("/")))
         throw Error("Expected one addon folder");
+      const { entryPoint, dependencies } = v.recipe;
+      if (
+        entryPoint &&
+        (!files.some((f) => f.to === entryPoint && !f.config) ||
+          !(pkg.kind === "plugin" ? /\.dll$/i : /\.lua$/i).test(entryPoint))
+      )
+        throw Error("Invalid package entry point");
+      const declared = new Set(dependencies?.nativeFiles ?? []);
+      if (
+        [...declared].some(
+          (path) =>
+            !path.toLowerCase().endsWith(".dll") ||
+            !files.some((f) => f.to === path && !f.config),
+        )
+      )
+        throw Error("Invalid native dependency");
       const used = new Set<string>();
       return files.map((f) => {
         const path = safePath.parse(
@@ -64,6 +80,7 @@ function windows(runtime: Runtime): Adapter {
         used.add(path.toLowerCase());
         if (
           pkg.kind === "addon" &&
+          !(entryPoint && declared.has(f.to) && /\.dll$/i.test(f.from)) &&
           !/\.(lua|txt|xml|json|ini|png|jpg|dds|bmp|csv|dat|ttf|wav|tga|tbl|db)$/i.test(
             path,
           )

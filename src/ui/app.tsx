@@ -6,6 +6,7 @@ import {
   tags,
   listings,
   reference,
+  needsNativeConfirmation,
   type Runtime,
   type Server,
 } from "../core/catalog.ts";
@@ -381,8 +382,11 @@ function App() {
                       : "Choose " + row.p.kind + "s folder"}
                   </button>
                 </div>
-                {row.p.kind === "plugin" && (
-                  <p>Native plugins can execute code on your computer.</p>
+                {needsNativeConfirmation(row.p.kind, v) && (
+                  <p>
+                    This package uses native code. Review its source before
+                    installing.
+                  </p>
                 )}
                 <div className="line">
                   <button

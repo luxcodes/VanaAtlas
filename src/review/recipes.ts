@@ -1,13 +1,23 @@
 import { catalogSchema } from "../core/catalog.ts";
+import scanned from "./dependencies.json" with { type: "json" };
 import archives from "./archives.json" with { type: "json" };
 export const trials = archives.flatMap((archive) =>
   archive.recipes.map((recipe) => {
     const { key, root, files, config, platform } = recipe;
     const origin = platform === "Ashita" ? "Ashita v4" : "Windower";
+    const kind =
+      "kind" in recipe && recipe.kind === "plugin" ? "plugin" : "addon";
+    const identity = platform + ":" + key;
+    const evidence = scanned[identity as keyof typeof scanned];
+    if (!evidence || evidence.sha256 !== archive.sha256)
+      throw Error("Refresh dependency scan: " + identity);
     const destination =
-      ("destination" in recipe ? recipe.destination : undefined) ??
-      root?.split("/").at(-1);
-    if (!destination) throw Error("Missing trial destination: " + key);
+      kind === "plugin"
+        ? undefined
+        : (("destination" in recipe ? recipe.destination : undefined) ??
+          root?.split("/").at(-1));
+    if (kind === "addon" && !destination)
+      throw Error("Missing trial destination: " + key);
     const id =
       platform.toLowerCase() +
       "-" +
@@ -21,6 +31,8 @@ export const trials = archives.flatMap((archive) =>
       url: archive.url,
       sha256: archive.sha256,
       recipe: {
+        entryPoint: evidence.entryPoint,
+        dependencies: evidence.dependencies,
         root: root ?? undefined,
         destination,
         files: files.map((path) => ({
@@ -36,8 +48,8 @@ export const trials = archives.flatMap((archive) =>
       addons: [
         {
           id,
-          name: destination,
-          author: recipe.author ?? "Unknown",
+          name: destination ?? key,
+          author: ("author" in recipe ? recipe.author : undefined) ?? "Unknown",
           repo: "https://github.com/" + archive.repo,
           summary: "Archive layout trial",
           tags: [],
@@ -45,8 +57,9 @@ export const trials = archives.flatMap((archive) =>
           packages: [
             {
               id,
-              kind: "addon",
-              path: root ?? files[0],
+              kind,
+              path:
+                kind === "plugin" ? root + "/" + files[0] : (root ?? files[0]),
               origin,
               supports: [origin],
               versions: [snapshot],

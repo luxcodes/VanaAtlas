@@ -4,7 +4,7 @@ import { trials } from "../src/review/recipes.ts";
 import { directory } from "../src/policies/index.ts";
 import { adapters } from "../src/core/install.ts";
 test("trial plans are scoped to an allowed name and platform without certifying a fork", () => {
-  assert.equal(trials.length, 143);
+  assert.equal(trials.length, 149);
   assert.equal(new Set(trials.map((t) => t.pkg.id)).size, trials.length);
   for (const { key, platform, pkg, version, addon } of trials) {
     assert.ok(
@@ -14,11 +14,26 @@ test("trial plans are scoped to an allowed name and platform without certifying 
     );
     assert.deepEqual(addon.policies, []);
     const plan = adapters[pkg.origin].plan(pkg, version);
-    const folder = version.recipe.destination!.toLowerCase();
+    const { entryPoint, dependencies } = version.recipe;
+    assert.ok(entryPoint && dependencies);
     assert.ok(
-      plan.some((f) => f.path.toLowerCase() === folder + "/" + folder + ".lua"),
+      plan.some(
+        (f) =>
+          f.path ===
+            [version.recipe.destination, entryPoint]
+              .filter(Boolean)
+              .join("/") && !f.config,
+      ),
     );
-    assert.ok(plan.every((f) => !f.path.match(/\.(dll|exe|bat)$/i)));
+    assert.match(entryPoint, pkg.kind === "plugin" ? /\.dll$/i : /\.lua$/i);
+    assert.ok(plan.every((f) => !/\.(exe|bat)$/i.test(f.path)));
+    assert.deepEqual(
+      version.recipe.files
+        .filter((f) => /\.dll$/i.test(f.to))
+        .map((f) => f.to)
+        .sort(),
+      dependencies.nativeFiles ?? [],
+    );
   }
 });
 test("Chains server variants and SimpleLog forks stay independent", () => {
@@ -38,14 +53,15 @@ test("catalog tracks all original names and keeps untested sources separate", ()
     ["Layout tested", "Needs review", "Docs only", "No source"].map(
       (status) => backlog.filter((g) => g.status === status).length,
     ),
-    [137, 112, 5, 26],
+    [143, 106, 5, 26],
   );
   for (const g of backlog)
     for (const c of g.leads) {
       assert.equal(new URL(c.url).origin, "https://github.com");
       assert.ok(c.reason);
       assert.ok(g.entries.some((e) => e.platform === c.platform));
-      assert.ok(!g.recipes.some((t) => t.platform === c.platform));
+      if (g.recipes.some((t) => t.platform === c.platform))
+        assert.equal(c.category, "Native");
     }
 });
 test("repository roots and nested packages map to exact runtime folders", () => {
@@ -109,5 +125,32 @@ test("every linked project and recipe has a visible review record", () => {
   assert.equal(
     backlog.find((g) => g.key === "cor tracker")?.leads[0].category,
     "Legacy",
+  );
+});
+
+import { needsNativeConfirmation } from "../src/core/catalog.ts";
+test("a DLL dependency keeps an addon in addons and requires confirmation", () => {
+  for (const key of ["hxui", "ttimers"]) {
+    const { pkg, version } = trials.find((t) => t.key === key)!;
+    assert.equal(pkg.kind, "addon");
+    assert.equal(needsNativeConfirmation(pkg.kind, version), true);
+    assert.ok(version.recipe.dependencies?.imports?.includes("GDI32.dll"));
+    const invalid = structuredClone(version);
+    invalid.recipe.dependencies!.nativeFiles = [];
+    assert.throws(
+      () => adapters[pkg.origin].plan(pkg, invalid),
+      /Unsupported addon file/,
+    );
+  }
+  const plugin = trials.find((t) => t.key === "minimap")!;
+  assert.equal(plugin.pkg.kind, "plugin");
+  assert.equal(plugin.version.recipe.destination, undefined);
+  assert.equal(plugin.version.recipe.entryPoint, "minimap.dll");
+  const filters = trials.find((t) => t.key === "filters")!;
+  const bad = structuredClone(filters.version);
+  bad.recipe.files[0].config = true;
+  assert.throws(
+    () => adapters[filters.pkg.origin].plan(filters.pkg, bad),
+    /entry point/,
   );
 });
