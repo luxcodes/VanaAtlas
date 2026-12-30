@@ -30,7 +30,9 @@ function Mark({ n = 0 }: { n?: number }) {
   );
 }
 function App() {
-  const [s, set] = useState<State | undefined>(call === preview ? state : undefined),
+  const [s, set] = useState<State | undefined>(
+      call === preview ? state : undefined,
+    ),
     [busy, wait] = useState(false),
     [error, fail] = useState("");
   const [r, runtime] = useState<Runtime>("VanaCore"),
@@ -355,7 +357,8 @@ function App() {
                   disabled={
                     busy ||
                     !setup ||
-                    (installed?.version.sha256 === v.sha256 &&
+                    (installed &&
+                      (s.demo || installed.version.sha256 === v.sha256) &&
                       reference(installed.version) === reference(v))
                   }
                   onClick={() => action("install")}
