@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { crc32 } from "node:zlib";
 import * as fs from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve, basename } from "node:path";
 import { fromBufferPromise } from "yauzl";
 import {
   safePath,
@@ -31,15 +31,20 @@ export interface Adapter {
 function windows(runtime: Runtime): Adapter {
   return {
     validate(folder) {
-      const real = fs.realpathSync.native(folder);
-      if (
-        real.toLowerCase() !== folder.toLowerCase() ||
-        !fs.lstatSync(folder).isDirectory() ||
-        !/[\\/](addons|plugins)$/i.test(real)
-      )
-        throw Error(
-          "Choose an existing addons or plugins directory without links.",
-        );
+      // Windows can expand short names such as RUNNER~1 without following a link.
+      // Check each ancestor directly before recording the canonical path.
+      let current = resolve(folder);
+      while (true) {
+        const stat = fs.lstatSync(current);
+        if (stat.isSymbolicLink() || !stat.isDirectory())
+          throw Error("Choose a directory without links or junctions.");
+        const parent = dirname(current);
+        if (parent === current) break;
+        current = parent;
+      }
+      const real = fs.realpathSync.native(resolve(folder));
+      if (!/^(addons|plugins)$/i.test(basename(real)))
+        throw Error("Choose an existing addons or plugins directory.");
       const probe = fs.mkdtempSync(join(real, ".atlas-"));
       fs.rmdirSync(probe);
       return real;

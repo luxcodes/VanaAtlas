@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   mkdtempSync,
+  symlinkSync,
+  realpathSync,
   mkdirSync,
   rmSync,
   readFileSync,
@@ -11,7 +13,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import yazl from "yazl";
-import { apply, hash, type Manifest } from "../src/core/install.ts";
+import { adapters, apply, hash, type Manifest } from "../src/core/install.ts";
 import {
   catalogSchema,
   listings,
@@ -141,5 +143,19 @@ test("reject ambiguous paths and normalize duplicate identities", () => {
   assert.equal(
     identity("https://github.com/X/Y.git", "./Path/"),
     identity("https://github.com/x/y", "path"),
+  );
+});
+
+test("canonicalizes installation directories and rejects ancestor junctions", (t) => {
+  const base = mkdtempSync(join(tmpdir(), "va-path-"));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const folder = join(base, "real", "addons");
+  mkdirSync(folder, { recursive: true });
+  const adapter = adapters.Windower;
+  assert.equal(adapter.validate(folder + "/"), realpathSync.native(folder));
+  symlinkSync(join(base, "real"), join(base, "alias"), "junction");
+  assert.throws(
+    () => adapter.validate(join(base, "alias", "addons")),
+    /junctions/,
   );
 });
