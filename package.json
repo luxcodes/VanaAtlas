@@ -4,6 +4,7 @@
   "private": true,
   "main": "dist/main.cjs",
   "scripts": {
+    "verify:recipes": "node scripts/verify-recipes.mjs",
     "build": "node build.mjs",
     "package:win": "pnpm build && node scripts/package-win.mjs",
     "smoke:win": "node scripts/smoke-win.mjs",

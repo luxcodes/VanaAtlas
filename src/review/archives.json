@@ -1,0 +1,219 @@
+[
+{
+  "repo": "Windower/Lua",
+  "url": "https://github.com/Windower/Lua/archive/5a35aeffa01aa47ea2a7898a7015fccb586728a0.zip",
+  "ref": {
+    "type": "commit",
+    "sha": "5a35aeffa01aa47ea2a7898a7015fccb586728a0"
+  },
+  "sha256": "ad18a3670bf8c9d04d557e459784b1b1c075a450bf7bac6704ea2d50744eebd1",
+  "recipes": [
+    {"key": "battlestations", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/BattleStations", "files": ["battlestations.lua", "constants.lua", "helpers.lua"], "config": [], "author": "Sjshovan (Apogee)", "version": "0.9.1"},
+    {"key": "chatlink", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/ChatLink", "files": ["ChatLink.lua"], "config": [], "author": "Aureus", "version": "1.2.0.0"},
+    {"key": "clock", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Clock", "files": ["Clock.lua", "time_zones.lua"], "config": [], "author": "StarHawk", "version": "1.0.1.1"},
+    {"key": "consolebg", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/ConsoleBG", "files": ["ConsoleBG.lua"], "config": [], "author": "StarHawk", "version": "0.9.0.1"},
+    {"key": "distanceplus", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/DistancePlus", "files": ["DistancePlus.lua"], "config": [], "author": "Sammeh", "version": "1.3.0.11"},
+    {"key": "dressup", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/DressUp", "files": ["DressUp.lua", "body.lua", "feet.lua", "hands.lua", "head.lua", "helper_functions.lua", "legs.lua", "main.lua", "ranged.lua", "static_variables.lua", "sub.lua"], "config": [], "author": "Cair", "version": "1.30"},
+    {"key": "easynuke", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/EasyNuke", "files": ["EasyNuke.lua"], "config": [], "author": "Nyarlko", "version": "1.0.8"},
+    {"key": "gearswap", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/GearSwap", "files": ["data/Instructions.txt", "equip_processing.lua", "export.lua", "flow.lua", "gearswap.lua", "helper_functions.lua", "libs/Modes.lua", "libs/Mote-Globals.lua", "libs/Mote-Include.lua", "libs/Mote-Mappings.lua", "libs/Mote-SelfCommands.lua", "libs/Mote-TreasureHunter.lua", "libs/Mote-Utility.lua", "libs/Mote-documentation.txt", "libs/closetCleaner.lua", "libs/organizer-lib.lua", "libs/rev1/Modes.lua", "libs/rev1/Mote-Globals.lua", "libs/rev1/Mote-Include.lua", "libs/rev1/Mote-Mappings.lua", "libs/rev1/Mote-SelfCommands.lua", "libs/rev1/Mote-TreasureHunter.lua", "libs/rev1/Mote-Utility.lua", "libs/rev1/Mote-documentation.txt", "packet_parsing.lua", "refresh.lua", "statics.lua", "targets.lua", "triggers.lua", "user_functions.lua", "validate.lua", "version_history.txt"], "config": ["data/Instructions.txt", "user_functions.lua"], "author": "Byrth", "version": "0.940"},
+    {"key": "logger", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Logger", "files": ["Logger.lua"], "config": [], "author": "Aikar", "version": "1.0.1.1"},
+    {"key": "lookup", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Lookup", "files": ["Lookup.lua"], "config": [], "author": "Karuberu", "version": "1.0"},
+    {"key": "nocampaignmusic", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/NoCampaignMusic", "files": ["NoCampaignMusic.lua"], "config": [], "author": "Dean James (Xurion of Bismarck)", "version": "2.0.1"},
+    {"key": "nostrum", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Nostrum", "files": ["Nostrum.lua", "helperfunctions.lua", "icons/amnesia.png", "icons/bind.png", "icons/charm.png", "icons/defdown.png", "icons/doom.png", "icons/embrava.png", "icons/haste.png", "icons/protect.png", "icons/regen.png", "icons/reraise.png", "icons/roll.png", "icons/shell.png", "icons/sleep.png", "icons/slow.png", "icons/song.png", "icons/sublimation.png", "icons/weakness.png", "icons/weight.png", "prims.lua", "variables.lua"], "config": [], "author": "trv", "version": "2.2.0"},
+    {"key": "nyzulhelper", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/NyzulHelper", "files": ["NyzulHelper.lua"], "config": [], "author": "Glarin", "version": "1.0"},
+    {"key": "pettp", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/PetTP", "files": ["PetTP.lua"], "config": [], "author": "SnickySnacks", "version": "1.02"},
+    {"key": "rhombus", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Rhombus", "files": ["Rhombus.lua", "defs.lua", "helper_functions.lua"], "config": [], "author": "trv", "version": "1.2.1"},
+    {"key": "silence", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Silence", "files": ["silence.lua"], "config": [], "author": "Ihina", "version": "1.0.2.1"},
+    {"key": "speedchecker", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/SpeedChecker", "files": ["SpeedChecker.lua"], "config": [], "version": "1.0.0.0"},
+    {"key": "spellbook", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/SpellBook", "files": ["SpellBook.lua"], "config": [], "author": "SigilBaram", "version": "1.0.1"},
+    {"key": "spellcheck", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/SpellCheck", "files": ["SpellCheck.lua", "SpellExceptions.lua"], "config": [], "author": "Zubis", "version": "1.0.3"},
+    {"key": "strathelper", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/StratHelper", "files": ["StratHelper.lua"], "config": [], "author": "Ihm", "version": "0.2.0.0"},
+    {"key": "stubborn", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Stubborn", "files": ["Stubborn.lua"], "config": [], "author": "Arico", "version": "1"},
+    {"key": "tparty", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/TParty", "files": ["TParty.lua"], "config": [], "author": "Cliff", "version": "2.0.1.2"},
+    {"key": "tab", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Tab", "files": ["tab.lua"], "config": [], "author": "from20020516", "version": "1.0"},
+    {"key": "text", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Text", "files": ["Text.lua"], "config": [], "author": "Dewin", "version": "1.0.0.0"},
+    {"key": "tickle", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Tickle", "files": ["Tickle.lua"], "config": [], "author": "ragns", "version": "1.0.0.0"},
+    {"key": "treasury", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Treasury", "files": ["Treasury.lua"], "config": [], "author": "Ihina", "version": "1.2.1.1"},
+    {"key": "visiblefavor", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/VisibleFavor", "files": ["VisibleFavor.lua"], "config": [], "author": "Seth VanHeulen (Acacia@Odin)", "version": "1.0.0"},
+    {"key": "azuresets", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/azureSets", "files": ["azuresets.lua"], "config": [], "author": "Nitrous (Shiva)", "version": "1.23"},
+    {"key": "barfiller", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/barfiller", "files": ["bar_bg.png", "bar_fg.png", "barfiller.lua", "moon.png", "statics.lua"], "config": [], "author": "Morath", "version": "0.2.5"},
+    {"key": "battlemod", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/battlemod", "files": ["battlemod.lua", "data/filters/filters-DNC.xml", "data/filters/filters-WAR.xml", "data/filters/filters-WHM.xml", "generic_helpers.lua", "parse_action_packet.lua", "statics.lua"], "config": ["data/filters/filters-DNC.xml", "data/filters/filters-WAR.xml", "data/filters/filters-WHM.xml"], "author": "Byrth, SnickySnacks, Kenshi", "version": "3.34"},
+    {"key": "blist", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/blist", "files": ["blist.lua"], "config": [], "author": "Ragnarok.Ikonic", "version": "1.2.0.1"},
+    {"key": "boxdestroyer", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/boxdestroyer", "files": ["boxdestroyer.lua", "messages.lua", "search_settings.lua"], "config": ["search_settings.lua"], "author": "Seth VanHeulen (Acacia@Odin)", "version": "2.0.0"},
+    {"key": "cblock", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/cBlock", "files": ["cBlock.lua", "data/DeleteMe.txt", "data/blacklist.txt"], "config": ["data/DeleteMe.txt", "data/blacklist.txt"], "version": "1.05"},
+    {"key": "cellhelp", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/cellhelp", "files": ["cellhelp.lua", "data/example_settings.xml", "data/settings.xml"], "config": ["data/example_settings.xml", "data/settings.xml"]},
+    {"key": "chars", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/chars", "files": ["chars.lua"], "config": [], "version": "1.20141219"},
+    {"key": "chatmon", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/chatmon", "files": ["chatmon.lua", "data/triggers/global.lua", "deprecate_plugin.lua", "get_triggers.lua", "sounds/IncomingEmote.wav", "sounds/IncomingExamine.wav", "sounds/IncomingTalk.wav", "sounds/IncomingTell.wav", "sounds/PartyInvitation.wav", "trigger_class.lua"], "config": ["data/triggers/global.lua"], "author": "WindowerDevTeam", "version": "1.1.4"},
+    {"key": "checkparam", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/checkparam", "files": ["checkparam.lua"], "config": [], "author": "from20020516 & Kigen", "version": "1.3"},
+    {"key": "diagnostics", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/diagnostics", "files": ["diagnostics.lua"], "config": [], "author": "Lili", "version": "1.1.2"},
+    {"key": "digger", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/digger", "files": ["digger.lua", "messages.lua"], "config": [], "author": "Seth VanHeulen (Acacia@Odin)", "version": "2.2.0"},
+    {"key": "distance", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/distance", "files": ["distance.lua"], "config": [], "author": "Windower", "version": "1.0.0.1"},
+    {"key": "enternity", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/enternity", "files": ["enternity.lua"], "config": [], "author": "Zohno", "version": "1.1.0.0"},
+    {"key": "equipviewer", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/equipviewer", "files": ["encumbrance.png", "equipviewer.lua", "icon_extractor.lua"], "config": [], "author": "Tako, Rubenator", "version": "3.3.1"},
+    {"key": "ffocolor", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/ffocolor", "files": ["data/settings.xml", "ffocolor.lua"], "config": ["data/settings.xml"], "author": "Nitrous (Shiva)", "version": "2.02"},
+    {"key": "gametime", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/gametime", "files": ["gametime.lua"], "config": [], "author": "Omnys", "version": "0.7"},
+    {"key": "giltracker", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/giltracker", "files": ["gil.png", "giltracker.lua"], "config": [], "author": "sylandro", "version": "1.0.0"},
+    {"key": "highlight", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/highlight", "files": ["data/colors.xml", "data/mules.xml", "data/nicknames.xml", "data/settings.xml", "highlight.lua"], "config": ["data/colors.xml", "data/mules.xml", "data/nicknames.xml", "data/settings.xml"], "author": "Balloon", "version": "1.0.0.1"},
+    {"key": "indinope", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/indinope", "files": ["indinope.lua"], "config": [], "author": "Lili", "version": "1.0.4"},
+    {"key": "instals", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/instaLS", "files": ["instaLS.lua"], "config": [], "author": "Byrth"},
+    {"key": "invtracker", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/invtracker", "files": ["invtracker.lua", "slot.png"], "config": [], "author": "sylandro", "version": "1.0.0"},
+    {"key": "latentchecker", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/latentchecker", "files": ["latentchecker.lua"], "config": [], "author": "smd111", "version": "1.1"},
+    {"key": "linker", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/linker", "files": ["data/settings.xml", "linker.lua"], "config": ["data/settings.xml"], "author": "Arcon", "version": "1.1.0.0"},
+    {"key": "linuxfix", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/linuxfix", "files": ["linuxfix.lua"], "config": [], "author": "Rubenator,Surik,BeYoNDLiFe", "version": "0.5.0"},
+    {"key": "macrochanger", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/macrochanger", "files": ["data/settings.txt", "macrochanger.lua"], "config": ["data/settings.txt"], "author": "Banggugyangu", "version": "1.0.0.1"},
+    {"key": "pointwatch", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/pointwatch", "files": ["message_ids.lua", "pointwatch.lua", "statics.lua"], "config": [], "author": "Byrth"},
+    {"key": "porter", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/porter", "files": ["porter.lua"], "config": [], "author": "Zohno", "version": "1.20210302"},
+    {"key": "position_manager", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/position_manager", "files": ["position_manager.lua"], "config": [], "author": "Lili", "version": "2.0.1"},
+    {"key": "respond", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/respond", "files": ["respond.lua"], "config": [], "version": "1.2"},
+    {"key": "scoreboard", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/scoreboard", "files": ["damagedb.lua", "data/settings.xml", "display.lua", "dpsclock.lua", "mergedplayer.lua", "player.lua", "scoreboard.lua"], "config": ["data/settings.xml"], "author": "Suji", "version": "1.15"},
+    {"key": "shortcuts", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/shortcuts", "files": ["helper_functions.lua", "shortcuts.lua", "statics.lua", "targets.lua"], "config": [], "author": "Byrth", "version": "2.903"},
+    {"key": "shouthelper", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/shoutHelper", "files": ["Alliance.lua", "blackboard.lua", "data/settings.xml", "shoutHelper.lua"], "config": ["data/settings.xml"], "author": "Jandel", "version": "0.2"},
+    {"key": "stopwatch", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/stopwatch", "files": ["stopwatch.lua"], "config": [], "author": "Patrick Finnigan (Puhfyn@Ragnarok)", "version": "1.0"},
+    {"key": "targetinfo", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/targetinfo", "files": ["targetinfo.lua"], "config": [], "author": "Arcon", "version": "1.0.1.2"},
+    {"key": "thtracker", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/thtracker", "files": ["thtracker.lua"], "config": [], "author": "Krizz"},
+    {"key": "timestamp", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/timestamp", "files": ["data/settings.xml", "timestamp.lua"], "config": ["data/settings.xml"], "author": "Zohno", "version": "1.20131102"},
+    {"key": "translate", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/translate", "files": ["dicts/bgthread_guide.lua", "dicts/captainhowdy_guide.lua", "katakana_to_romanji.lua", "translate.lua"], "config": [], "author": "Byrth", "version": "2.0.0.0"},
+    {"key": "update", "platform": "Windower", "root": "Lua-5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/update", "files": ["update.lua"], "config": [], "author": "Arcon", "version": "1.1.0.0"}
+  ]
+},
+{
+  "repo": "AshitaXI/Ashita-v4beta",
+  "url": "https://github.com/AshitaXI/Ashita-v4beta/archive/a8074265f9be39474d9a5a65c4994a3170b830cb.zip",
+  "ref": {
+    "type": "commit",
+    "sha": "a8074265f9be39474d9a5a65c4994a3170b830cb"
+  },
+  "sha256": "ec6ae5a428c974efd059a8c4d01725dee6a0d4b84040a6d42ae3f7e4a9f62990",
+  "recipes": [
+    {"key": "allmaps", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/allmaps", "files": ["allmaps.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "aspect", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/aspect", "files": ["aspect.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "blusets", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/blusets", "files": ["blu.lua", "blusets.lua"], "config": [], "author": "atom0s", "version": "1.2"},
+    {"key": "cfhblock", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/cfhblock", "files": ["cfhblock.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "changecall", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/changecall", "files": ["changecall.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "chatmon", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/chatmon", "files": ["chatmon.lua", "rules/examined.lua", "rules/incoming_chat.lua", "rules/incoming_emote.lua", "rules/incoming_tell.lua", "rules/incoming_trade.lua", "rules/inventory_full.lua", "rules/party_invite.lua", "rules/skillup.lua", "sounds/examined.wav", "sounds/incoming_emote.wav", "sounds/incoming_party_invite.wav", "sounds/incoming_tell_gm.wav", "sounds/incoming_tell_player.wav", "sounds/incoming_trade.wav", "sounds/inventory_full.wav", "sounds/skillup.wav", "sounds/talked_about.wav", "sounds/unlearned_blu_spell.wav"], "config": ["rules/examined.lua", "rules/incoming_chat.lua", "rules/incoming_emote.lua", "rules/incoming_tell.lua", "rules/incoming_trade.lua", "rules/inventory_full.lua", "rules/party_invite.lua", "rules/skillup.lua"], "author": "atom0s", "version": "1.3"},
+    {"key": "checker", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/checker", "files": ["checker.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "cleancs", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/cleancs", "files": ["cleancs.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "clock", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/clock", "files": ["clock.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "config", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/config", "files": ["config.lua"], "config": [], "author": "atom0s", "version": "1.4"},
+    {"key": "craftmon", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/craftmon", "files": ["craftmon.lua"], "config": [], "author": "atom0s", "version": "1.2"},
+    {"key": "distance", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/distance", "files": ["distance.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "drawdistance", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/drawdistance", "files": ["drawdistance.lua"], "config": [], "author": "atom0s", "version": "1.2"},
+    {"key": "enternity", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/enternity", "files": ["enternity.lua"], "config": [], "author": "Hypnotoad & atom0s", "version": "1.2"},
+    {"key": "equipmon", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/equipmon", "files": ["assets/0.png", "assets/1.png", "assets/2.png", "assets/encumber.png", "equipmon.lua"], "config": [], "author": "atom0s", "version": "1.5"},
+    {"key": "filterless", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/filterless", "files": ["filterless.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "filters", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/filters", "files": ["filters.lua"], "config": ["filters.lua"], "author": "atom0s", "version": "1.1"},
+    {"key": "fps", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/fps", "files": ["fps.lua"], "config": [], "author": "atom0s", "version": "1.2"},
+    {"key": "hideconsole", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/hideconsole", "files": ["hideconsole.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "ime", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/ime", "files": ["ime.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "imguistyle", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/imguistyle", "files": ["imguistyle.lua"], "config": [], "author": "atom0s", "version": "1.2"},
+    {"key": "instantah", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/instantah", "files": ["instantah.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "links", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/links", "files": ["links.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "logincmd", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/logincmd", "files": ["logincmd.lua", "profiles/Atomos.lua"], "config": ["profiles/Atomos.lua"], "author": "atom0s", "version": "1.1"},
+    {"key": "logs", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/logs", "files": ["logs.lua"], "config": [], "author": "atom0s", "version": "1.2"},
+    {"key": "macrofix", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/macrofix", "files": ["macrofix.lua"], "config": [], "author": "atom0s & Sorien", "version": "1.1"},
+    {"key": "mapdot", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/mapdot", "files": ["mapdot.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "mipmap", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/mipmap", "files": ["mipmap.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "move", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/move", "files": ["move.lua"], "config": [], "author": "atom0s", "version": "1.2"},
+    {"key": "petinfo", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/petinfo", "files": ["petinfo.lua"], "config": [], "author": "atom0s & Tornac", "version": "1.4"},
+    {"key": "quicksets", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/quicksets", "files": ["quicksets.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "recast", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/recast", "files": ["recast.lua"], "config": [], "author": "atom0s, Thorny, RZN", "version": "1.1"},
+    {"key": "sexchange", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/sexchange", "files": ["sexchange.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "singlerace", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/singlerace", "files": ["singlerace.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "stfu", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/stfu", "files": ["stfu.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "timestamp", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/timestamp", "files": ["timestamp.lua"], "config": [], "author": "atom0s", "version": "1.1"},
+    {"key": "tparty", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/tparty", "files": ["tparty.lua"], "config": [], "author": "atom0s", "version": "1.2"},
+    {"key": "truesight", "platform": "Ashita", "root": "Ashita-v4beta-a8074265f9be39474d9a5a65c4994a3170b830cb/addons/truesight", "files": ["truesight.lua"], "config": [], "author": "atom0s", "version": "1.1"}
+  ]
+},
+{
+  "repo": "ThornyFFXI/LuAshitacast",
+  "url": "https://github.com/ThornyFFXI/LuAshitacast/releases/download/v2.14/LuAshitacast-v2.14.zip",
+  "ref": {
+    "type": "release",
+    "releaseId": "393373525",
+    "tag": "v2.14"
+  },
+  "sha256": "f40045897b9601f98f492e5cd2abb6629b699722aaf848020e3e3984e44a14a3",
+  "recipes": [
+    {"key": "luashitacast", "platform": "Ashita", "root": "addons/LuAshitacast", "files": ["setdisplay.lua", "equip.lua", "data.lua", "commandhandlers.lua", "encoding.lua", "state.lua", "filetools.lua", "config.lua", "packethandlers.lua", "func.lua", "integration.lua", "constants.lua", "luashitacast.lua"], "config": [], "author": "Thorny", "version": "2.14"}
+  ]
+},
+{
+  "repo": "ThornyFFXI/mobdb",
+  "url": "https://github.com/ThornyFFXI/mobdb/releases/download/v1.25/mobdb-v1.25.zip",
+  "ref": {
+    "type": "release",
+    "releaseId": "289055120",
+    "tag": "v1.25"
+  },
+  "sha256": "92b9b12deed191752882c80c46328b911281f1ad5433b50500d33b33fcd90b71",
+  "recipes": [
+    {"key": "mobdb", "platform": "Ashita", "root": "addons/mobdb", "files": ["settingsmanager.lua", "icons/ImmunePetrify.png", "icons/AggroNQ.png", "icons/AlternativeScent.png", "icons/Sound.png", "icons/TrueSight.png", "icons/Ice.png", "icons/ImmuneSleep.png", "icons/ImmuneBlind.png", "icons/Earth.png", "icons/ImmuneBind.png", "icons/ImmuneDarkSleep.png", "icons/Link.png", "icons/Fire.png", "icons/Piercing.png", "icons/Blood.png", "icons/Water.png", "icons/ImmunePoison.png", "icons/Light.png", "icons/ImmuneSilence.png", "icons/Lightning.png", "icons/ImmuneStun.png", "icons/Scent.png", "icons/ImmuneGravity.png", "icons/Wind.png", "icons/ImmuneSlow.png", "icons/Dark.png", "icons/Magic.png", "icons/JA.png", "icons/ImmuneRequiem.png", "icons/AggroHQ.png", "icons/ImmuneLightSleep.png", "icons/Impact.png", "icons/Slashing.png", "icons/ImmuneElegy.png", "icons/PassiveHQ.png", "icons/ImmuneParalyze.png", "icons/Sight.png", "icons/PassiveNQ.png", "icons/H2H.png", "details.lua", "import_shiyo.lua", "gui.lua", "tokens.lua", "import_wings.lua", "import_lsb.lua", "database.lua", "data/98.lua", "data/147.lua", "data/130.lua", "data/109.lua", "data/126.lua", "data/9.lua", "data/15.lua", "data/67.lua", "data/190.lua", "data/184.lua", "data/277.lua", "data/118.lua", "data/161.lua", "data/12.lua", "data/185.lua", "data/73.lua", "data/123.lua", "data/262.lua", "data/82.lua", "data/47.lua", "data/121.lua", "data/33.lua", "data/218.lua", "data/288.lua", "data/134.lua", "data/35.lua", "data/279.lua", "data/120.lua", "data/258.lua", "data/174.lua", "data/158.lua", "data/142.lua", "data/100.lua", "data/291.lua", "data/40.lua", "data/56.lua", "data/124.lua", "data/292.lua", "data/45.lua", "data/213.lua", "data/204.lua", "data/34.lua", "data/54.lua", "data/167.lua", "data/179.lua", "data/169.lua", "data/62.lua", "data/115.lua", "data/8.lua", "data/215.lua", "data/48.lua", "data/289.lua", "data/165.lua", "data/162.lua", "data/77.lua", "data/151.lua", "data/259.lua", "data/293.lua", "data/122.lua", "data/197.lua", "data/132.lua", "data/125.lua", "data/173.lua", "data/156.lua", "data/29.lua", "data/19.lua", "data/30.lua", "data/192.lua", "data/107.lua", "data/97.lua", "data/21.lua", "data/79.lua", "data/78.lua", "data/150.lua", "data/128.lua", "data/136.lua", "data/261.lua", "data/42.lua", "data/72.lua", "data/102.lua", "data/222.lua", "data/157.lua", "data/203.lua", "data/178.lua", "data/18.lua", "data/180.lua", "data/294.lua", "data/85.lua", "data/217.lua", "data/196.lua", "data/1.lua", "data/188.lua", "data/5.lua", "data/221.lua", "data/112.lua", "data/209.lua", "data/166.lua", "data/38.lua", "data/193.lua", "data/101.lua", "data/171.lua", "data/60.lua", "data/55.lua", "data/104.lua", "data/31.lua", "data/155.lua", "data/177.lua", "data/95.lua", "data/76.lua", "data/13.lua", "data/17.lua", "data/148.lua", "data/119.lua", "data/253.lua", "data/194.lua", "data/96.lua", "data/86.lua", "data/287.lua", "data/141.lua", "data/202.lua", "data/27.lua", "data/66.lua", "data/265.lua", "data/175.lua", "data/52.lua", "data/168.lua", "data/137.lua", "data/181.lua", "data/58.lua", "data/81.lua", "data/195.lua", "data/154.lua", "data/269.lua", "data/275.lua", "data/57.lua", "data/146.lua", "data/65.lua", "data/205.lua", "data/176.lua", "data/272.lua", "data/39.lua", "data/61.lua", "data/140.lua", "data/260.lua", "data/11.lua", "data/91.lua", "data/186.lua", "data/6.lua", "data/108.lua", "data/69.lua", "data/138.lua", "data/172.lua", "data/20.lua", "data/88.lua", "data/268.lua", "data/90.lua", "data/127.lua", "data/89.lua", "data/198.lua", "data/59.lua", "data/84.lua", "data/159.lua", "data/255.lua", "data/71.lua", "data/144.lua", "data/80.lua", "data/160.lua", "data/99.lua", "data/22.lua", "data/164.lua", "data/37.lua", "data/51.lua", "data/64.lua", "data/263.lua", "data/87.lua", "data/270.lua", "data/298.lua", "data/200.lua", "data/4.lua", "data/41.lua", "data/135.lua", "data/16.lua", "data/212.lua", "data/153.lua", "data/143.lua", "data/187.lua", "data/103.lua", "data/105.lua", "data/68.lua", "data/264.lua", "data/63.lua", "data/211.lua", "data/274.lua", "data/297.lua", "data/92.lua", "data/208.lua", "data/93.lua", "data/117.lua", "data/276.lua", "data/220.lua", "data/110.lua", "data/152.lua", "data/3.lua", "data/267.lua", "data/2.lua", "data/7.lua", "data/116.lua", "data/25.lua", "data/170.lua", "data/145.lua", "data/163.lua", "data/191.lua", "data/46.lua", "data/228.lua", "data/114.lua", "data/83.lua", "data/32.lua", "data/139.lua", "data/207.lua", "data/296.lua", "data/111.lua", "data/75.lua", "data/28.lua", "data/36.lua", "data/295.lua", "data/206.lua", "data/182.lua", "data/10.lua", "data/266.lua", "data/129.lua", "data/113.lua", "data/94.lua", "data/24.lua", "data/183.lua", "data/149.lua", "data/216.lua", "data/106.lua", "data/227.lua", "data/273.lua", "data/290.lua", "data/201.lua", "data/254.lua", "data/23.lua", "data/74.lua", "data/271.lua", "textures.lua", "compatibility.lua", "settings.lua", "bar.lua", "mobdb.lua"], "config": ["data/98.lua", "data/147.lua", "data/130.lua", "data/109.lua", "data/126.lua", "data/9.lua", "data/15.lua", "data/67.lua", "data/190.lua", "data/184.lua", "data/277.lua", "data/118.lua", "data/161.lua", "data/12.lua", "data/185.lua", "data/73.lua", "data/123.lua", "data/262.lua", "data/82.lua", "data/47.lua", "data/121.lua", "data/33.lua", "data/218.lua", "data/288.lua", "data/134.lua", "data/35.lua", "data/279.lua", "data/120.lua", "data/258.lua", "data/174.lua", "data/158.lua", "data/142.lua", "data/100.lua", "data/291.lua", "data/40.lua", "data/56.lua", "data/124.lua", "data/292.lua", "data/45.lua", "data/213.lua", "data/204.lua", "data/34.lua", "data/54.lua", "data/167.lua", "data/179.lua", "data/169.lua", "data/62.lua", "data/115.lua", "data/8.lua", "data/215.lua", "data/48.lua", "data/289.lua", "data/165.lua", "data/162.lua", "data/77.lua", "data/151.lua", "data/259.lua", "data/293.lua", "data/122.lua", "data/197.lua", "data/132.lua", "data/125.lua", "data/173.lua", "data/156.lua", "data/29.lua", "data/19.lua", "data/30.lua", "data/192.lua", "data/107.lua", "data/97.lua", "data/21.lua", "data/79.lua", "data/78.lua", "data/150.lua", "data/128.lua", "data/136.lua", "data/261.lua", "data/42.lua", "data/72.lua", "data/102.lua", "data/222.lua", "data/157.lua", "data/203.lua", "data/178.lua", "data/18.lua", "data/180.lua", "data/294.lua", "data/85.lua", "data/217.lua", "data/196.lua", "data/1.lua", "data/188.lua", "data/5.lua", "data/221.lua", "data/112.lua", "data/209.lua", "data/166.lua", "data/38.lua", "data/193.lua", "data/101.lua", "data/171.lua", "data/60.lua", "data/55.lua", "data/104.lua", "data/31.lua", "data/155.lua", "data/177.lua", "data/95.lua", "data/76.lua", "data/13.lua", "data/17.lua", "data/148.lua", "data/119.lua", "data/253.lua", "data/194.lua", "data/96.lua", "data/86.lua", "data/287.lua", "data/141.lua", "data/202.lua", "data/27.lua", "data/66.lua", "data/265.lua", "data/175.lua", "data/52.lua", "data/168.lua", "data/137.lua", "data/181.lua", "data/58.lua", "data/81.lua", "data/195.lua", "data/154.lua", "data/269.lua", "data/275.lua", "data/57.lua", "data/146.lua", "data/65.lua", "data/205.lua", "data/176.lua", "data/272.lua", "data/39.lua", "data/61.lua", "data/140.lua", "data/260.lua", "data/11.lua", "data/91.lua", "data/186.lua", "data/6.lua", "data/108.lua", "data/69.lua", "data/138.lua", "data/172.lua", "data/20.lua", "data/88.lua", "data/268.lua", "data/90.lua", "data/127.lua", "data/89.lua", "data/198.lua", "data/59.lua", "data/84.lua", "data/159.lua", "data/255.lua", "data/71.lua", "data/144.lua", "data/80.lua", "data/160.lua", "data/99.lua", "data/22.lua", "data/164.lua", "data/37.lua", "data/51.lua", "data/64.lua", "data/263.lua", "data/87.lua", "data/270.lua", "data/298.lua", "data/200.lua", "data/4.lua", "data/41.lua", "data/135.lua", "data/16.lua", "data/212.lua", "data/153.lua", "data/143.lua", "data/187.lua", "data/103.lua", "data/105.lua", "data/68.lua", "data/264.lua", "data/63.lua", "data/211.lua", "data/274.lua", "data/297.lua", "data/92.lua", "data/208.lua", "data/93.lua", "data/117.lua", "data/276.lua", "data/220.lua", "data/110.lua", "data/152.lua", "data/3.lua", "data/267.lua", "data/2.lua", "data/7.lua", "data/116.lua", "data/25.lua", "data/170.lua", "data/145.lua", "data/163.lua", "data/191.lua", "data/46.lua", "data/228.lua", "data/114.lua", "data/83.lua", "data/32.lua", "data/139.lua", "data/207.lua", "data/296.lua", "data/111.lua", "data/75.lua", "data/28.lua", "data/36.lua", "data/295.lua", "data/206.lua", "data/182.lua", "data/10.lua", "data/266.lua", "data/129.lua", "data/113.lua", "data/94.lua", "data/24.lua", "data/183.lua", "data/149.lua", "data/216.lua", "data/106.lua", "data/227.lua", "data/273.lua", "data/290.lua", "data/201.lua", "data/254.lua", "data/23.lua", "data/74.lua", "data/271.lua"], "author": "Thorny", "version": "1.25"}
+  ]
+},
+{
+  "repo": "NerfOnline/Chains",
+  "url": "https://github.com/NerfOnline/Chains/releases/download/v0.86/Chains-v0.86-Horizon.zip",
+  "ref": {
+    "type": "release",
+    "releaseId": "397917078",
+    "tag": "v0.86"
+  },
+  "sha256": "9be7126533a020b246d7206836c33f2c31a48904fb5e9e2c4cd406dcd4092e4c",
+  "recipes": [
+    {"key": "chains (horizonxi edition)", "platform": "Ashita", "root": "chains", "files": ["chains.lua", "skills.lua", "pets.lua"], "config": [], "variant": "Horizon", "author": "Sippius, Ivaar, and NerfOnline", "version": "0.86"}
+  ]
+},
+{
+  "repo": "NerfOnline/Chains",
+  "url": "https://github.com/NerfOnline/Chains/releases/download/v0.86/Chains-v0.86-Phoenix.zip",
+  "ref": {
+    "type": "release",
+    "releaseId": "397917078",
+    "tag": "v0.86"
+  },
+  "sha256": "b510adebe48e294920f7bbe44aa208f53621ddfdbd2155851a5fb702243b8ab4",
+  "recipes": [
+    {"key": "chains (nerfonline)", "platform": "Ashita", "root": "chains", "files": ["chains.lua", "skills.lua", "pets.lua"], "config": [], "variant": "Phoenix", "author": "Sippius, Ivaar, and NerfOnline", "version": "0.86"}
+  ]
+},
+{
+  "repo": "relliko/Deeps",
+  "url": "https://github.com/relliko/Deeps/releases/download/v2.2.2/Deeps2.2.2.zip",
+  "ref": {
+    "type": "release",
+    "releaseId": "403588859",
+    "tag": "v2.2.2"
+  },
+  "sha256": "f484d7c1a0d12dbed1bd5d6492bdb9625e488c612d868d66df1cfa8daa037011",
+  "recipes": [
+    {"key": "deeps (relliko)", "platform": "Ashita", "root": "addons/deeps", "files": ["bar.tga", "damage.lua", "deeps.lua", "defines.lua", "render.lua", "tray.lua"], "config": [], "author": "Relli, kjLotus", "version": "2.2.2"}
+  ]
+},
+{
+  "repo": "kunomaclis/SimpleLog",
+  "url": "https://github.com/kunomaclis/SimpleLog/releases/download/v1.2.1/SimpleLog-v1.2.1.zip",
+  "ref": {
+    "type": "release",
+    "releaseId": "401128220",
+    "tag": "v1.2.1"
+  },
+  "sha256": "30a479b37bea4f7084bd1b561836392368a696fe9163b7b941665e74f9b4041d",
+  "recipes": [
+    {"key": "simplelog (kunomaclis)", "platform": "Ashita", "root": "simplelog", "files": ["colors.lua", "configuration.lua", "filters.lua", "lib/actionhandlers.lua", "lib/commandhandlers.lua", "lib/constants.lua", "lib/filetools.lua", "lib/functions.lua", "lib/packethandlers.lua", "lib/profilehandler.lua", "lib/res/Utf8Sjis.tbl", "lib/res/action_messages.lua", "lib/res/items_grammar.lua", "lib/res/skills.lua", "lib/shift_jis.lua", "lib/texthandlers.lua", "lib/ui.lua", "simplelog.lua"], "config": ["colors.lua", "configuration.lua", "filters.lua"], "author": "Created by Byrth, Ported by Spiken, Updated by Bee and Artoo, Maintained by Kunomaclis", "version": "1.2.1"}
+  ]
+},
+{
+  "repo": "Spike2D/SimpleLog",
+  "url": "https://github.com/Spike2D/SimpleLog/releases/download/1.1/simplelog.1.1.zip",
+  "ref": {
+    "type": "release",
+    "releaseId": "88047718",
+    "tag": "1.1"
+  },
+  "sha256": "b9b1995227fb0ae2f01aa6292f29434255cf3ac2611df0cb2d72991f077bd53c",
+  "recipes": [
+    {"key": "simplelog (spike2d)", "platform": "Ashita", "root": "simplelog", "files": ["colors.lua", "configuration.lua", "filters.lua", "lib/actionhandlers.lua", "lib/commandhandlers.lua", "lib/constants.lua", "lib/filetools.lua", "lib/functions.lua", "lib/packethandlers.lua", "lib/profilehandler.lua", "lib/res/action_messages.lua", "lib/res/items_grammar.lua", "lib/res/skills.lua", "lib/res/Utf8Sjis.tbl", "lib/shift_jis.lua", "lib/texthandlers.lua", "lib/ui.lua", "simplelog.lua"], "config": ["colors.lua", "configuration.lua", "filters.lua"], "author": "Created by Byrth, Ported by Spiken", "version": "0.10.1b"}
+  ]
+}
+]

@@ -64,7 +64,7 @@ function windows(runtime: Runtime): Adapter {
         used.add(path.toLowerCase());
         if (
           pkg.kind === "addon" &&
-          !/\.(lua|txt|xml|json|ini|png|jpg|dds|bmp|csv|dat|ttf)$/i.test(path)
+          !/\.(lua|txt|xml|json|ini|png|jpg|dds|bmp|csv|dat|ttf|wav|tga|tbl)$/i.test(path)
         )
           throw Error("Unsupported addon file");
         return { source, path, config: !!f.config };
