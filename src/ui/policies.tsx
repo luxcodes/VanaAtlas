@@ -1,3 +1,4 @@
+import { inventory } from "../review/index.ts";
 import { useState } from "react";
 import {
   privateServers,
@@ -151,6 +152,15 @@ export function Policies() {
         {row && (
           <aside>
             <h2>{row.name}</h2>
+            {[
+              ...new Set(
+                inventory
+                  .find((g) => g.key === row.key)
+                  ?.findings.map((f) => f.platform + " · " + f.kind),
+              ),
+            ].map((label) => (
+              <small key={label}>Catalog review · {label}</small>
+            ))}
             <p>
               Compare listings by name. Builds may differ. Installation requires
               a verified package.

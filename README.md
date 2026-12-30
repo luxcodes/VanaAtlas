@@ -61,3 +61,9 @@ To repeat real ZIP trials use `pnpm verify:recipes out/archives` or `gh workflow
 The first batch uses Windower’s live branch pinned to a commit and Ashita’s main commit because the checked release had no attached ZIP. Dedicated projects use release assets where available. Review exact build variants, external libraries, licenses and config flags before promotion.
 
 Review filters distinguish **Legacy** Ashita matches, **Native** dependencies, **Standalone** tools and **Documentation** references. **Docs only** means there is a reference but no package lead. **Needs review** also includes unresolved candidates for names with a different tested platform. The report counts each name once. Run `node scripts/review-report.mjs` after changing a trial or candidate.
+
+### Package types and dependencies
+
+The Addon catalog includes a package type filter and a Flagged view. See the [dependency review](docs/dependency-review.md) for all names and the [package review](docs/package-review.md) for the original source backlog. A Lua entry can depend on DLLs. Native files require confirmation even in an addon. The installer only copies explicitly mapped files. It does not fetch missing dependencies or install review candidates.
+
+Keep untested source observations in `src/review/source-audit.json` with the Git tree revision, source folder and any doubts. For pinned recipes, regenerate import metadata offline with `python3 scripts/scan-dependencies.py out/archives` after the ZIP trials (Python 3.10+ and GNU objdump). Run `node scripts/review-report.mjs` to rebuild both reports. Reuse the ignored ZIP cache to save downloads when checking the same revisions.

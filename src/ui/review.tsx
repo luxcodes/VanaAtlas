@@ -1,8 +1,10 @@
+import { kinds, labels } from "../review/audit.ts";
 import { useState } from "react";
 import { inventory, backlog, reviewCategories } from "../review/index.ts";
 export function Review() {
   const [q, setQuery] = useState(""),
     [selected, select] = useState(""),
+    [kind, setKind] = useState(""),
     [filter, setFilter] = useState("");
   const matches = (g: (typeof inventory)[number], status: string) =>
     status === "Needs review"
@@ -10,6 +12,10 @@ export function Review() {
       : g.status === status || g.leads.some((c) => c.category === status);
   const results = inventory.filter(
     (g) =>
+      (!kind ||
+        g.findings.some((f) =>
+          kind === "Flagged" ? f.flags.length > 0 : kind === f.kind,
+        )) &&
       (!filter ||
         matches(g, filter) ||
         (filter === "Original backlog" && !g.links.length)) &&
@@ -31,8 +37,8 @@ export function Review() {
           <div className="line">
             <input
               type="search"
-              placeholder="Search real addons"
-              aria-label="Search real addons"
+              placeholder="Search addons and plugins"
+              aria-label="Search addons and plugins"
               value={q}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -62,8 +68,18 @@ export function Review() {
               ))}
             </select>
           </div>
+          <select
+            aria-label="Package type or flags"
+            value={kind}
+            onChange={(e) => setKind(e.target.value)}
+          >
+            <option value="">All package types</option>
+            {[...kinds, "Flagged"].map((k) => (
+              <option key={k}>{k}</option>
+            ))}
+          </select>
           <h4>{results.length} MATCHES</h4>
-          <div className="results" key={filter + q}>
+          <div className="results" key={kind + filter + q}>
             {results.map((g) => (
               <button
                 className="item"
@@ -74,10 +90,13 @@ export function Review() {
                 <div>
                   <b>{g.name}</b>
                   <small>
-                    {[...new Set(g.entries.map((e) => e.platform))].join(" · ")}
+                    {[...new Set(g.findings.map((e) => e.kind))].join(" · ")}
                   </small>
                 </div>
-                <small>{g.status}</small>
+                <small>
+                  {g.status}
+                  {g.findings.some((f) => f.flags.length > 0) ? " · ⚑" : ""}
+                </small>
               </button>
             ))}
             {!row && <p>No matches. Try All names or clear the search.</p>}
@@ -86,6 +105,42 @@ export function Review() {
         {row && (
           <aside>
             <h2>{row.name}</h2>
+            {row.findings.map((f, i) => (
+              <div key={i} className="evidence">
+                <b>
+                  {f.platform} · {f.kind}
+                </b>
+                <small>
+                  {f.tested ? "Layout tested" : "Candidate"} ·{" "}
+                  {f.entry ?? "Entry unconfirmed"}
+                </small>
+                {f.url && (
+                  <a href={f.url} target="_blank" rel="noreferrer">
+                    {f.repo ?? "Reference"} ↗
+                  </a>
+                )}
+                {f.flags.length > 0 && (
+                  <p className="notice">Review · {f.flags.join(" · ")}</p>
+                )}
+                {f.dependencies && Object.keys(f.dependencies).length ? (
+                  <details>
+                    <summary>Dependency details</summary>
+                    {Object.entries(f.dependencies).map(([k, v]) => (
+                      <p key={k}>
+                        {labels[k as keyof typeof labels]}
+                        <small>{v.join(", ")}</small>
+                      </p>
+                    ))}
+                  </details>
+                ) : (
+                  <small>
+                    {f.dependencies
+                      ? "No literal imports detected"
+                      : "Dependencies unverified"}
+                  </small>
+                )}
+              </div>
+            ))}
             {row.leads.map((c) => (
               <div className="evidence" key={c.url + c.platform}>
                 <b>
@@ -138,7 +193,9 @@ export function Review() {
                   <p>
                     Target
                     <br />
-                    addons/{v.recipe.destination}/
+                    {pkg.kind === "plugin"
+                      ? "plugins/"
+                      : "addons/" + v.recipe.destination + "/"}
                   </p>
                   <p>
                     SHA-256
@@ -156,8 +213,9 @@ export function Review() {
             ))}
             {row.unresolved.length > 0 && (
               <p className="notice">
-                No package source for {row.unresolved.join(", ")}. Check whether
-                this ships with the launcher or uses another name.
+                No tested recipe or original package link for{" "}
+                {row.unresolved.join(", ")}. Check whether this ships with the
+                launcher or uses another name.
               </p>
             )}
             <h4>SERVER LISTINGS</h4>

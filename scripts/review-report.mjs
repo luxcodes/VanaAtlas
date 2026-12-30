@@ -3,7 +3,7 @@ import { backlog } from "../src/review/index.ts";
 const lines = [
   "# Package review",
   "",
-  "The original 280 names without server-provided links are tracked by platform. A successful trial verifies archive contents and filesystem operations only. No game client or downloaded code ran. See the Addon catalog for exact mappings and policy details.",
+  "See the [dependency review](dependency-review.md) for additional aliases, source scans and classification flags. The original 280 names without server-provided links are tracked by platform. A successful trial verifies archive contents and filesystem operations only. No game client or downloaded code ran. See the Addon catalog for exact mappings and policy details.",
   "",
   "## Progress by name",
   "",
@@ -69,3 +69,65 @@ for (const g of backlog)
     );
   }
 writeFileSync("docs/package-review.md", lines.join("\n") + "\n");
+
+import { inventory } from "../src/review/index.ts";
+import { labels } from "../src/review/audit.ts";
+const byType = Object.groupBy(
+  inventory,
+  (g) =>
+    [...new Set(g.findings.map((f) => f.kind).filter((k) => k !== "Unknown"))]
+      .sort()
+      .join(" and ") || "Unknown",
+);
+const report = [
+  "# Dependency review",
+  "",
+  "Each name counts once by the kinds found across platforms. A known type on one platform leaves any missing platform flagged. Candidate entries are provisional. The original link backlog is tracked [separately](package-review.md).",
+  "",
+  "| Kinds found | Names |",
+  "|---|---:|",
+  ...Object.entries(byType).map(([k, v]) => "| " + k + " | " + v.length + " |"),
+  "",
+  "## Unidentified names",
+  "",
+  byType.Unknown.map((g) => g.name).join(", "),
+  "",
+  "## How to read the findings",
+  "",
+  "Each row represents a platform and candidate. Only tested layouts have install recipes. The scan checks literal Lua imports across package folders, including optional code. Runtime modules are inferred from known module names. A missing result leaves requirements open. Check dynamic loads, companion programs, native imports, release assets and server-specific builds manually before use.",
+  "",
+  "## Platform findings",
+  "",
+  "| Name | Platform | Type | Evidence | Entry file | Review | Dependencies |",
+  "|---|---|---|---|---|---|---|",
+];
+function cell(s) {
+  return String(s)
+    .replaceAll("|", "&#124;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll("\n", " ");
+}
+for (const g of inventory)
+  for (const f of g.findings) {
+    const label = f.tested ? "Tested layout" : (f.repo ?? "Candidate");
+    const deps = Object.entries(f.dependencies ?? {})
+      .map(([k, v]) => labels[k] + " — " + v.join(", "))
+      .join(" · ");
+    report.push(
+      "| " +
+        [
+          g.name,
+          f.platform,
+          f.kind,
+          f.url ? "[" + label + "](" + f.url + ")" : label,
+          f.entry ?? "—",
+          f.flags.join(" · ") || "—",
+          deps || (f.dependencies ? "No literal imports found" : "Unverified"),
+        ]
+          .map(cell)
+          .join(" | ") +
+        " |",
+    );
+  }
+writeFileSync("docs/dependency-review.md", report.join("\n") + "\n");

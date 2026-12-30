@@ -154,3 +154,60 @@ test("a DLL dependency keeps an addon in addons and requires confirmation", () =
     /entry point/,
   );
 });
+
+import { kinds } from "../src/review/audit.ts";
+import { dependencies } from "../src/core/catalog.ts";
+test("every allowed name and platform has evidence or a review reason", () => {
+  for (const g of inventory) {
+    assert.deepEqual(
+      new Set(g.findings.map((f) => f.platform)),
+      new Set(g.entries.map((e) => e.platform)),
+      g.key,
+    );
+    for (const f of g.findings) {
+      assert.ok(kinds.includes(f.kind));
+      if (f.repo) assert.match(f.sha!, /^[0-9a-f]{40}$/);
+      if (f.dependencies) dependencies.parse(f.dependencies);
+      if (!f.dependencies || !f.entry || f.kind === "Unknown")
+        assert.ok(f.flags.length, g.key);
+      if (f.entry)
+        assert.match(f.entry, f.kind === "Plugin" ? /\.dll$/i : /\.lua$/i);
+      if (f.tested)
+        assert.ok(
+          g.recipes.some(
+            (r) =>
+              r.platform === f.platform &&
+              r.version.recipe.entryPoint === f.entry,
+          ),
+        );
+    }
+  }
+});
+test("platform differences and bundled DLLs survive the audit", () => {
+  const rows = (key: string) => inventory.find((g) => g.key === key)!.findings;
+  for (const [key, ashita, windower] of [
+    ["timers", "Addon", "Plugin"],
+    ["findall", "Plugin", "Addon"],
+    ["xipivot", "Plugin", "Addon"],
+  ]) {
+    assert.ok(
+      rows(key).some((f) => f.platform === "Ashita" && f.kind === ashita),
+    );
+    assert.ok(
+      rows(key).some((f) => f.platform === "Windower" && f.kind === windower),
+    );
+  }
+  for (const key of ["hxui", "ttimers", "hticks"]) {
+    assert.ok(
+      rows(key).some(
+        (f) =>
+          f.kind === "Addon" &&
+          f.dependencies?.nativeFiles?.some((file) =>
+            file.endsWith("gdifonttexture.dll"),
+          ) &&
+          f.flags.length,
+      ),
+    );
+  }
+  assert.ok(rows("libs").every((f) => f.kind === "Library" && !f.tested));
+});

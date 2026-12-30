@@ -1,3 +1,4 @@
+import { audit } from "./audit.ts";
 import candidates from "./candidates.json" with { type: "json" };
 import { directory } from "../policies/index.ts";
 import { trials } from "./recipes.ts";
@@ -30,6 +31,9 @@ export const inventory = directory.flatMap((group) => {
         : references.length
           ? "Docs only"
           : "No source";
-  return [{ ...group, entries, links, recipes, leads, unresolved, status }];
+  const findings = audit(group.key, recipes);
+  return [
+    { ...group, findings, entries, links, recipes, leads, unresolved, status },
+  ];
 });
 export const backlog = inventory.filter((g) => !g.links.length);

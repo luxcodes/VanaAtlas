@@ -1,13 +1,13 @@
 # Package review
 
-The original 280 names without server-provided links are tracked by platform. A successful trial verifies archive contents and filesystem operations only. No game client or downloaded code ran. See the Addon catalog for exact mappings and policy details.
+See the [dependency review](dependency-review.md) for additional aliases, source scans and classification flags. The original 280 names without server-provided links are tracked by platform. A successful trial verifies archive contents and filesystem operations only. No game client or downloaded code ran. See the Addon catalog for exact mappings and policy details.
 
 ## Progress by name
 
 | Status | Names |
 |---|---:|
-| Layout tested | 137 |
-| Needs review | 112 |
+| Layout tested | 143 |
+| Needs review | 106 |
 | Docs only | 5 |
 | No source | 26 |
 
@@ -281,6 +281,7 @@ Names here may be launcher components, standalone tools or aliases.
 | Gametime | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/gametime) | 5a35aeffa01a | 1 |
 | GearSwap | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/GearSwap) | 5a35aeffa01a | 32 |
 | Giltracker | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/giltracker) | 5a35aeffa01a | 2 |
+| Hardwaremouse | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/plugins/hardwaremouse.dll) | a8074265f9be | 1 |
 | Hideconsole | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/hideconsole) | a8074265f9be | 1 |
 | Highlight | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/highlight) | 5a35aeffa01a | 5 |
 | HitboxDisplay | Ashita | [sruon/Ashita4-HitboxDisplay](https://github.com/sruon/Ashita4-HitboxDisplay/tree/06699c22339653fe3814851cf438ce6f35fa816b/) | 06699c223396 | 2 |
@@ -288,6 +289,7 @@ Names here may be launcher components, standalone tools or aliases.
 | hXI-Zzfps | Ashita | [Zanzah-Z/hXI-Zzfps](https://github.com/Zanzah-Z/hXI-Zzfps/tree/f6512d0f432960b75b67a2058c53f69e0bfed630/Zzfps) | f6512d0f4329 | 1 |
 | hxigather | Windower | [jimmy58663/hxigather](https://github.com/jimmy58663/hxigather/releases/tag/v0.0.3) | v0.0.3 | 2 |
 | hxinv | Ashita | [spkywt/hxinv](https://github.com/spkywt/hxinv/tree/8048d259a803dc7da33c3444277e772cca886be4/) | 8048d259a803 | 9 |
+| HXUI | Ashita | [onimitch/HXUI](https://github.com/onimitch/HXUI/releases/tag/onimitch4) | onimitch4 | 1427 |
 | Ime | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/ime) | a8074265f9be | 1 |
 | Imguistyle | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/imguistyle) | a8074265f9be | 1 |
 | indinope | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/indinope) | 5a35aeffa01a | 1 |
@@ -308,6 +310,7 @@ Names here may be launcher components, standalone tools or aliases.
 | Macrofix | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/macrofix) | a8074265f9be | 1 |
 | MacroMaster | Ashita | [bangplaysgames/MacroMaster---Ashitav4](https://github.com/bangplaysgames/MacroMaster---Ashitav4/tree/d21de4161c0938fc7f86e6176367eb4fa30a96c4/addons/macromaster) | d21de4161c09 | 1 |
 | Mapdot | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/mapdot) | a8074265f9be | 1 |
+| Minimap | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/plugins/minimap.dll) | a8074265f9be | 1 |
 | minimapcontrol | Ashita | [onimitch/ffxi-ashita-minimapcontrol](https://github.com/onimitch/ffxi-ashita-minimapcontrol/releases/tag/1.2.2) | 1.2.2 | 4 |
 | Mipmap | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/mipmap) | a8074265f9be | 1 |
 | MobDB | Ashita | [ThornyFFXI/mobdb](https://github.com/ThornyFFXI/mobdb/releases/tag/v1.25) | v1.25 | 297 |
@@ -329,6 +332,7 @@ Names here may be launcher components, standalone tools or aliases.
 | Respond | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/respond) | 5a35aeffa01a | 1 |
 | Rhombus | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Rhombus) | 5a35aeffa01a | 3 |
 | Scoreboard | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/scoreboard) | 5a35aeffa01a | 7 |
+| Screenshot | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/plugins/screenshot.dll) | a8074265f9be | 1 |
 | SearchQuotes | Ashita | [jquick/ashita-searchquotes](https://github.com/jquick/ashita-searchquotes/tree/6bade690cd08bc0b9a31f6839dc84930a8176db6/) | 6bade690cd08 | 1 |
 | Sexchange | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/sexchange) | a8074265f9be | 1 |
 | Shortcuts | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/shortcuts) | 5a35aeffa01a | 4 |
@@ -353,11 +357,13 @@ Names here may be launcher components, standalone tools or aliases.
 | Timestamp | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/timestamp) | 5a35aeffa01a | 2 |
 | Timestamp | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/timestamp) | a8074265f9be | 1 |
 | tirem/emotes | Ashita | [tirem/Emotes](https://github.com/tirem/Emotes/tree/ab537b11121f36a4f9f5b9cdeb5339cb330a2d5f/Emotes) | ab537b11121f | 83 |
+| Toon | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/plugins/toon.dll) | a8074265f9be | 1 |
 | Tparty | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/TParty) | 5a35aeffa01a | 1 |
 | Tparty | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/tparty) | a8074265f9be | 1 |
 | Translate | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/translate) | 5a35aeffa01a | 4 |
 | Treasury | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/Treasury) | 5a35aeffa01a | 1 |
 | TrueSight | Ashita | [AshitaXI/Ashita-v4beta](https://github.com/AshitaXI/Ashita-v4beta/tree/a8074265f9be39474d9a5a65c4994a3170b830cb/addons/truesight) | a8074265f9be | 1 |
+| tTimers | Ashita | [ThornyFFXI/tTimers](https://github.com/ThornyFFXI/tTimers/releases/tag/v0.25) | v0.25 | 1138 |
 | Update | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/update) | 5a35aeffa01a | 1 |
 | VisibleFavor | Windower | [Windower/Lua](https://github.com/Windower/Lua/tree/5a35aeffa01aa47ea2a7898a7015fccb586728a0/addons/VisibleFavor) | 5a35aeffa01a | 1 |
 | WarnMe | Windower | [MarianArlt/warnme](https://github.com/MarianArlt/warnme/tree/21ff37f88d3b096368f949884351e1997c93900c/) | 21ff37f88d3b | 1 |
